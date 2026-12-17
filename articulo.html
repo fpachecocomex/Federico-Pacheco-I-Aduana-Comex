@@ -48,15 +48,17 @@
   <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-white group min-w-0">
-        <span class="w-8 h-8 shrink-0 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold group-hover:bg-zinc-200 transition">FP</span>
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-[#09090b] border border-zinc-700 text-white flex items-center justify-center text-xs font-extrabold group-hover:border-zinc-500 transition">FP</span>
         <span class="text-sm sm:text-base truncate">
           Federico Pacheco
           <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana &amp; Comex</span>
         </span>
       </a>
 
-      <a href="/#publicaciones" class="shrink-0 text-xs sm:text-sm text-zinc-400 hover:text-white transition inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800/80 hover:border-zinc-600">
-        <span>←</span>
+      <a href="/#publicaciones" class="group shrink-0 text-xs sm:text-sm text-zinc-400 hover:text-white transition inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800/80 hover:border-zinc-600">
+        <svg class="w-4 h-4 shrink-0 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
         <span class="hidden sm:inline">Volver a publicaciones</span>
         <span class="sm:hidden">Volver</span>
       </a>
@@ -86,15 +88,53 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-zinc-900 py-8 px-4 sm:px-6 text-xs text-zinc-500">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
+  <footer class="border-t border-zinc-900 pt-10 pb-24 md:py-10 px-4 sm:px-6 text-xs text-zinc-500">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
+      </div>
+
+      <!-- High-quality vector SVG social icons -->
       <div class="flex items-center gap-5">
-        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
-        <a href="/#contacto" class="hover:text-white transition">Consultar</a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@fpacheco.comex)" class="text-zinc-400 hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/federico-pacheco-6ba562212" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="text-zinc-400 hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://facebook.com/TU_PAGINA_FACEBOOK" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="text-zinc-400 hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
+
+  <!-- FLOATING WHATSAPP QUICK-ACTION (OFFICIAL SVG, LARGE & SHARP, DESKTOP & MOBILE) -->
+  <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Escribime por WhatsApp"
+     class="group fixed z-40 right-5 bottom-5 w-16 h-16 rounded-full bg-[#25D366] text-white shadow-xl shadow-black/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-200"
+     style="bottom: max(1.25rem, env(safe-area-inset-bottom));">
+    <!-- Desktop Tooltip -->
+    <span class="hidden sm:block pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 absolute right-20 whitespace-nowrap px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white text-xs font-medium shadow-lg">
+      Escribime por WhatsApp
+    </span>
+    <svg class="w-9 h-9 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.07 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.68.97.98-3.59-.24-.37a9.86 9.86 0 01-1.51-5.29c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 6.99c0 5.45-4.44 9.87-9.94 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
 
   <!-- FIREBASE v10 MODULAR (FIRESTORE) -->
   <script type="module">
@@ -227,8 +267,11 @@
                 Copiar enlace
               </button>
             </div>
-            <a href="/#contacto" class="text-xs sm:text-sm font-semibold text-white hover:text-zinc-300 transition">
-              ¿Necesitás asesoría sobre este tema? →
+            <a href="/#contacto" class="group text-xs sm:text-sm font-semibold text-white hover:text-zinc-300 transition inline-flex items-center gap-1.5">
+              <span>¿Necesitás asesoría sobre este tema?</span>
+              <svg class="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
             </a>
           </div>
         `;
