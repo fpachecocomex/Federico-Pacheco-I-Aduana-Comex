@@ -1,17 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Política de Privacidad | Federico Pacheco - Aduana &amp; Comex</title>
   <meta name="robots" content="noindex, follow" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { accent: '#3b82f6' }
+        }
+      }
+    }
   </script>
+
   <style>
     body {
       background-color: #09090b;
@@ -25,25 +38,31 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
 
-  <!-- HEADER -->
+  <!-- FIXED GLASS HEADER -->
   <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-white">
-        <span class="w-8 h-8 rounded-lg bg-[#09090b] border border-zinc-700 text-white flex items-center justify-center text-xs font-extrabold">FP</span>
-        <span class="text-sm sm:text-base">Federico Pacheco</span>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-white group min-w-0">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-[#09090b] border border-zinc-700 text-white flex items-center justify-center text-xs font-extrabold group-hover:border-zinc-500 transition">FP</span>
+        <span class="text-sm sm:text-base truncate">
+          Federico Pacheco
+          <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana &amp; Comex</span>
+        </span>
       </a>
-      <a href="/" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400 hover:text-white transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-        Volver al inicio
+
+      <a href="/" class="group shrink-0 inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400 hover:text-white transition px-3 py-1.5 rounded-lg border border-zinc-800/80 hover:border-zinc-600">
+        <svg class="w-4 h-4 shrink-0 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Volver al inicio</span>
       </a>
     </div>
   </header>
 
-  <!-- CONTENIDO -->
+  <!-- MAIN CONTENT WITH SUBTLE BLUE RADIAL GRADIENT -->
   <main class="flex-1 pt-28 pb-20 px-4 sm:px-6 relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.10),_transparent_55%)] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.12),_transparent_55%)] pointer-events-none"></div>
 
     <div class="relative max-w-3xl mx-auto">
       <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Información legal</p>
@@ -51,14 +70,16 @@
       <p class="text-xs text-zinc-500 mb-10">Última actualización: Diciembre 2026</p>
 
       <div class="space-y-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
-        <section class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+        <!-- 1. Responsable del sitio -->
+        <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
           <h2 class="text-lg font-bold text-white">1. Responsable del sitio</h2>
           <p class="text-zinc-400">
             Este sitio web es operado por <span class="text-zinc-200 font-medium">Federico Alejandro Pacheco</span> (Rosario, Santa Fe, Argentina). El uso de este sitio y el envío de formularios implica la aceptación de esta política de privacidad.
           </p>
         </section>
 
-        <section class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+        <!-- 2. Qué datos recopilamos y para qué -->
+        <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
           <h2 class="text-lg font-bold text-white">2. Qué datos recopilamos y para qué</h2>
           <p class="text-zinc-400">
             Los datos que completás voluntariamente en el formulario de contacto (<span class="text-zinc-200">nombre, correo electrónico, número de WhatsApp y detalles de tu consulta</span>) se utilizan únicamente para responder tu solicitud de asesoramiento o gestión en comercio exterior.
@@ -68,7 +89,8 @@
           </p>
         </section>
 
-        <section class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+        <!-- 3. Herramientas tecnológicas utilizadas -->
+        <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
           <h2 class="text-lg font-bold text-white">3. Herramientas tecnológicas utilizadas</h2>
           <ul class="list-disc list-inside space-y-1.5 text-zinc-400">
             <li><span class="text-zinc-200">Formspree:</span> procesa y reenvía las consultas enviadas desde el formulario de contacto.</li>
@@ -77,10 +99,11 @@
           </ul>
         </section>
 
-        <section class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+        <!-- 4. Tus derechos (Ley 25.326) -->
+        <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-3">
           <h2 class="text-lg font-bold text-white">4. Tus derechos (Ley 25.326)</h2>
           <p class="text-zinc-400">
-            De acuerdo con la Ley de Protección de Datos Personales N.° 25.326 de la República Argentina, podés solicitar en cualquier momento el acceso, rectificación o eliminación de tus datos personales escribiendo a <a href="mailto:fede1998pacheco@gmail.com" class="text-blue-400 hover:underline">fede1998pacheco@gmail.com</a> o por WhatsApp al <a href="https://wa.me/5493412299911" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">+54 9 341 229-9911</a>.
+            De acuerdo con la Ley de Protección de Datos Personales N.° 25.326 de la República Argentina, podés solicitar en cualquier momento el acceso, rectificación o eliminación de tus datos personales escribiendo a <a href="mailto:fpacheco.comex@gmail.com" class="text-blue-400 hover:underline">fpacheco.comex@gmail.com</a> o por WhatsApp al <a href="https://wa.me/5493412299911" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">+54 9 341 229-9911</a>.
           </p>
         </section>
       </div>
@@ -90,7 +113,7 @@
   <!-- FOOTER -->
   <footer class="border-t border-zinc-900 py-8 px-4 sm:px-6 text-xs text-zinc-500">
     <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>© 2026 Federico Pacheco | Aduana &amp; Comex</div>
+      <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
       <a href="/#contacto" class="hover:text-white transition">Contacto</a>
     </div>
   </footer>
