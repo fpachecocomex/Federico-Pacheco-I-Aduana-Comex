@@ -268,7 +268,7 @@
       </div>
     </section>
 
-    <!-- 6. INTERACTIVE ARTICLES, NEWS & VIDEOS -->
+    <!-- 6. PUBLICACIONES (CONNECTED TO REAL FIREBASE FIRESTORE) -->
     <section id="publicaciones" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -285,7 +285,9 @@
           </div>
         </div>
 
-        <div id="postsGrid" class="grid md:grid-cols-3 gap-6"></div>
+        <div id="postsGrid" class="grid md:grid-cols-3 gap-6">
+          <p class="text-sm text-zinc-500 col-span-3">Cargando publicaciones...</p>
+        </div>
       </div>
     </section>
 
@@ -337,7 +339,7 @@
       </div>
     </section>
 
-    <!-- 8. CONTACT SECTION (#contacto) -->
+    <!-- 8. CONTACT SECTION (#contacto) WITH REAL FORMSPREE ENDPOINT -->
     <section id="contacto" class="py-20 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto">
         <div class="p-8 sm:p-10 rounded-3xl bg-zinc-900/70 border border-zinc-800">
@@ -393,32 +395,11 @@
               <button type="submit" class="flex-1 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
                 Enviar consulta
               </button>
-              <a id="directWaBtn" href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-zinc-700 text-white text-sm font-medium text-center hover:bg-zinc-800 transition">
+              <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-zinc-700 text-white text-sm font-medium text-center hover:bg-zinc-800 transition">
                 Ir a WhatsApp
               </a>
             </div>
           </form>
-
-          <!-- Confirmation Feedback -->
-          <div id="contactSuccess" class="hidden text-center py-6 space-y-4">
-            <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-white">Consulta preparada</h3>
-            <p class="text-sm text-zinc-400 max-w-md mx-auto">
-              En producción se envía directo a tu correo vía Formspree. También podés enviarla ahora mismo prellenada por WhatsApp.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-              <a id="waPrefillLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition">
-                Abrir en WhatsApp
-              </a>
-              <button id="resetContactBtn" type="button" class="px-5 py-2.5 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800 transition">
-                Enviar otra consulta
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -443,7 +424,7 @@
     </div>
   </div>
 
-  <!-- 10. FUNCTIONAL ADMIN MODAL -->
+  <!-- 10. ADMIN MODAL (REAL FIREBASE AUTH + FIRESTORE) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl">
       <button id="closeAdminModal" type="button" aria-label="Cerrar" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl leading-none px-2">&times;</button>
@@ -451,10 +432,11 @@
       <!-- Login View -->
       <div id="adminLoginView">
         <h3 class="text-xl font-bold text-white mb-1">Panel de Administración</h3>
-        <p class="text-xs text-zinc-400 mb-4">Ingresá con cualquier correo y contraseña para probar el editor en vivo en esta vista previa.</p>
+        <p class="text-xs text-zinc-400 mb-5">Ingresá con tu usuario administrador de Firebase.</p>
         <form id="adminLoginForm" class="space-y-3">
           <input type="email" id="adminEmail" required placeholder="Correo electrónico" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
-          <input type="password" id="adminPassword" required minlength="4" placeholder="Contraseña" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <input type="password" id="adminPassword" required placeholder="Contraseña" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <p id="adminLoginError" class="text-xs text-red-400 hidden"></p>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Ingresar</button>
         </form>
       </div>
@@ -497,8 +479,26 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE SCRIPT -->
-  <script>
+  <!-- FIREBASE v10 MODULAR SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDW1Y2XCHzrIt10Pc1FlAVpxSxxsGQGU6k",
+      authDomain: "fpacheco-web.firebaseapp.com",
+      projectId: "fpacheco-web",
+      storageBucket: "fpacheco-web.firebasestorage.app",
+      messagingSenderId: "1008972180655",
+      appId: "1:1008972180655:web:da2859a790db92f1beb85a",
+      measurementId: "G-0CCGLRHRE4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     // --- Mobile Menu ---
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -520,35 +520,8 @@
       });
     });
 
-    // --- Posts Data (Local interactive state) ---
-    const DEFAULT_POSTS = [
-      {
-        id: 'post-1',
-        title: '¿Por qué la clasificación NCM define si tu importación es rentable?',
-        category: 'articulo',
-        date: 'Dic 2026',
-        videoUrl: '',
-        content: 'Un error de dos dígitos en la posición arancelaria puede cambiar drásticamente el porcentaje de derechos, activar intervenciones innecesarias o generar multas ante Aduana.\n\nAntes de pedir proforma a tu proveedor o transferir fondos, validá siempre la posición NCM con ficha técnica y catálogo del fabricante.'
-      },
-      {
-        id: 'post-2',
-        title: 'Claves para calcular el costo real puesto en depósito',
-        category: 'noticia',
-        date: 'Dic 2026',
-        videoUrl: '',
-        content: 'El precio FOB del proveedor es apenas el punto de partida. Para saber cuánto te sale realmente la mercadería en Argentina hay que sumar:\n• Flete internacional y seguro.\n• Derechos de importación y tasa de estadística.\n• IVA, IVA adicional y percepciones impositivas.\n• Gastos locales de terminal, depósito o courier.\n\nCon esos números sobre la mesa podés proyectar tu margen real sin sorpresas.'
-      },
-      {
-        id: 'post-3',
-        title: 'Courier vs. Importación formal: ¿cuál te conviene?',
-        category: 'video',
-        date: 'Dic 2026',
-        videoUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-        content: 'Repaso práctico sobre límites de peso, valor FOB y cantidad de envíos anuales para decidir cuándo conviene operar por Courier privado y cuándo conviene dar el salto a una importación formal con despacho.'
-      }
-    ];
-
-    let posts = [...DEFAULT_POSTS];
+    // --- Posts State ---
+    let posts = [];
     let currentFilter = 'todos';
 
     function escapeHtml(str = '') {
@@ -569,6 +542,19 @@
       if (cat === 'noticia') return 'Noticia';
       if (cat === 'video') return 'Video';
       return cat;
+    }
+
+    async function loadPosts() {
+      const grid = document.getElementById('postsGrid');
+      try {
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPosts();
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-3">Todavía no hay publicaciones cargadas.</p>`;
+      }
     }
 
     function renderPosts() {
@@ -660,62 +646,54 @@
       });
     });
 
-    // --- Contact Form ---
-    const contactForm = document.getElementById('contactForm');
-    const contactSuccess = document.getElementById('contactSuccess');
-    const waPrefillLink = document.getElementById('waPrefillLink');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById('nombre').value.trim();
-      const whatsapp = document.getElementById('whatsapp').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const tipo = document.getElementById('tipo').value;
-      const presupuesto = document.getElementById('presupuesto').value;
-      const mensaje = document.getElementById('mensaje').value.trim();
-      const txt = `Hola Federico, te escribo desde tu web.\n• Nombre: ${nombre}\n• WhatsApp: ${whatsapp}\n• Email: ${email}\n• Tipo: ${tipo}\n• Volumen/Presupuesto: ${presupuesto}\n• Consulta: ${mensaje}`;
-      waPrefillLink.href = `https://wa.me/5493412299911?text=${encodeURIComponent(txt)}`;
-      contactForm.classList.add('hidden');
-      contactSuccess.classList.remove('hidden');
-    });
-
-    document.getElementById('resetContactBtn').addEventListener('click', () => {
-      contactForm.reset();
-      contactSuccess.classList.add('hidden');
-      contactForm.classList.remove('hidden');
-    });
-
-    // --- Admin Modal (Functional Create / Edit / Delete) ---
+    // --- Admin Modal & Firebase Authentication ---
     const adminModal = document.getElementById('adminModal');
     const adminLoginView = document.getElementById('adminLoginView');
     const adminEditorView = document.getElementById('adminEditorView');
     const adminUserLabel = document.getElementById('adminUserLabel');
+    const adminLoginError = document.getElementById('adminLoginError');
     const postStatusMsg = document.getElementById('postStatusMsg');
 
     document.getElementById('openAdminBtn').addEventListener('click', () => adminModal.classList.remove('hidden'));
     document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
     adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
 
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('adminEmail').value.trim();
-      adminUserLabel.textContent = `Sesión activa: ${email}`;
-      adminLoginView.classList.add('hidden');
-      adminEditorView.classList.remove('hidden');
-      e.target.reset();
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        adminLoginView.classList.add('hidden');
+        adminEditorView.classList.remove('hidden');
+        adminUserLabel.textContent = `Sesión activa: ${user.email}`;
+      } else {
+        adminEditorView.classList.add('hidden');
+        adminLoginView.classList.remove('hidden');
+      }
     });
 
-    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      adminLoginError.classList.add('hidden');
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        e.target.reset();
+      } catch (err) {
+        adminLoginError.textContent = 'Correo o contraseña incorrectos.';
+        adminLoginError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
       resetEditorForm();
-      adminEditorView.classList.add('hidden');
-      adminLoginView.classList.remove('hidden');
+      await signOut(auth);
     });
 
     function showStatus(text, isError = false) {
       postStatusMsg.textContent = text;
       postStatusMsg.className = `text-xs ${isError ? 'text-red-400' : 'text-emerald-400'}`;
       postStatusMsg.classList.remove('hidden');
-      setTimeout(() => postStatusMsg.classList.add('hidden'), 3000);
+      setTimeout(() => postStatusMsg.classList.add('hidden'), 3500);
     }
 
     function startEditPost(id) {
@@ -742,13 +720,18 @@
 
     document.getElementById('cancelEditBtn').addEventListener('click', resetEditorForm);
 
-    function removePost(id) {
-      posts = posts.filter(p => p.id !== id);
-      renderPosts();
-      showStatus('Publicación eliminada.');
+    async function removePost(id) {
+      try {
+        await deleteDoc(doc(db, "posts", id));
+        showStatus('Publicación eliminada.');
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('Error al borrar. Verificá tu sesión y reglas de Firestore.', true);
+      }
     }
 
-    document.getElementById('postForm').addEventListener('submit', (e) => {
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editPostId').value;
       const payload = {
@@ -759,20 +742,28 @@
         content: document.getElementById('postContent').value.trim()
       };
 
-      if (editId) {
-        posts = posts.map(p => p.id === editId ? { ...p, ...payload } : p);
-        showStatus('Publicación actualizada correctamente.');
-      } else {
-        posts.unshift({ id: 'post-' + Date.now(), ...payload });
-        showStatus('Publicación creada y visible en el sitio.');
-      }
+      postStatusMsg.classList.remove('hidden');
+      postStatusMsg.className = 'text-xs text-zinc-400';
+      postStatusMsg.textContent = 'Guardando en Firestore...';
 
-      resetEditorForm();
-      renderPosts();
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "posts", editId), payload);
+          showStatus('Publicación actualizada correctamente.');
+        } else {
+          await addDoc(collection(db, "posts"), { ...payload, createdAt: serverTimestamp() });
+          showStatus('Publicación creada y visible en vivo.');
+        }
+        resetEditorForm();
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('No se pudo guardar. Revisá tu sesión y reglas de Firestore.', true);
+      }
     });
 
-    // Initial render
-    renderPosts();
+    // Initial load from Firestore
+    loadPosts();
   </script>
 </body>
 </html>
