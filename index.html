@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Federico Pacheco | Aduana &amp; Comex</title>
+  <title>Federico Pacheco | Aduana & Comex</title>
   <meta name="description" content="Asesoría en comercio exterior, clasificación NCM, estructura de costos y despacho aduanero para PyMEs y particulares en Argentina." />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
   <script>
     tailwind.config = {
       theme: {
@@ -24,46 +19,24 @@
       }
     }
   </script>
-
   <style>
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .glass {
-      background: rgba(24, 24, 27, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .badge {
-      border: 1px solid rgba(63, 63, 70, 0.8);
-      background: rgba(24, 24, 27, 0.8);
-    }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    body { background-color: #09090b; color: #f4f4f5; }
+    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); }
+    .badge { border: 1px solid rgba(63, 63, 70, 0.8); background: rgba(24, 24, 27, 0.8); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
 
-  <!-- 1. FIXED GLASS HEADER -->
+  <!-- HEADER -->
   <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
-      <a href="#inicio" class="flex items-center gap-2 font-bold tracking-tight text-white group min-w-0">
-        <span class="w-8 h-8 shrink-0 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold group-hover:bg-zinc-200 transition">FP</span>
-        <span class="text-sm sm:text-base truncate">
-          Federico Pacheco
-          <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana &amp; Comex</span>
-        </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold tracking-tight text-white">
+        <span class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold">FP</span>
+        <span class="text-sm sm:text-base">Federico Pacheco <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana & Comex</span></span>
       </a>
 
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
         <a href="#servicios" class="hover:text-white transition">Servicios</a>
         <a href="#proceso" class="hover:text-white transition">Cómo trabajo</a>
@@ -71,15 +44,14 @@
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-        <button id="openAdminBtn" type="button" class="text-xs px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openAdminBtn" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition">
           Admin
         </button>
-        <a href="#contacto" class="text-xs sm:text-sm font-medium px-3 sm:px-4 min-h-[38px] sm:min-h-0 sm:py-2 inline-flex items-center rounded-lg bg-white text-black hover:bg-zinc-200 transition">
+        <a href="#contacto" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
           Consultar
         </a>
-        <button id="mobileMenuBtn" type="button" class="md:hidden w-11 h-11 inline-flex items-center justify-center -mr-2 text-zinc-300 hover:text-white rounded-lg active:bg-zinc-800/60 transition" aria-label="Abrir menú" aria-expanded="false">
+        <button id="mobileMenuBtn" class="md:hidden w-11 h-11 flex items-center justify-center text-zinc-400 hover:text-white" aria-label="Menú">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -87,80 +59,72 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm text-zinc-200">
-      <a href="#servicios" class="mobile-link flex items-center min-h-[44px] px-2 rounded-lg hover:bg-zinc-900 hover:text-white transition">Servicios</a>
-      <a href="#proceso" class="mobile-link flex items-center min-h-[44px] px-2 rounded-lg hover:bg-zinc-900 hover:text-white transition">Cómo trabajo</a>
-      <a href="#publicaciones" class="mobile-link flex items-center min-h-[44px] px-2 rounded-lg hover:bg-zinc-900 hover:text-white transition">Publicaciones</a>
-      <a href="#faq" class="mobile-link flex items-center min-h-[44px] px-2 rounded-lg hover:bg-zinc-900 hover:text-white transition">Preguntas frecuentes</a>
-      <a href="#contacto" class="mobile-link flex items-center justify-center min-h-[46px] mt-2 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition">Pedir diagnóstico</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-4 space-y-3 text-sm text-zinc-300">
+      <a href="#servicios" class="mobile-link block py-1 hover:text-white">Servicios</a>
+      <a href="#proceso" class="mobile-link block py-1 hover:text-white">Cómo trabajo</a>
+      <a href="#publicaciones" class="mobile-link block py-1 hover:text-white">Publicaciones</a>
+      <a href="#faq" class="mobile-link block py-1 hover:text-white">Preguntas frecuentes</a>
+      <a href="#contacto" class="mobile-link block py-1 text-white font-semibold">Pedir diagnóstico</a>
     </div>
   </header>
 
-  <main id="inicio" class="overflow-x-hidden">
-    <!-- 2. HERO SECTION -->
-    <section class="pt-24 pb-12 sm:pt-36 sm:pb-24 px-4 sm:px-6 border-b border-zinc-900 relative overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.12),_transparent_55%)] pointer-events-none"></div>
-
-      <div class="relative max-w-5xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full badge text-[11px] sm:text-xs text-zinc-300 mb-5 sm:mb-6 max-w-full">
-          <span class="w-2 h-2 shrink-0 rounded-full bg-emerald-500"></span>
-          <span class="truncate">Rosario, Argentina · Operativa Impo / Expo</span>
+  <main class="overflow-x-hidden">
+    <!-- HERO -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge text-xs text-zinc-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Rosario, Argentina · Operativa Impo / Expo en todo el país
         </div>
 
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12] sm:leading-[1.08] mb-5 sm:mb-6">
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
           Comercio exterior claro, <span class="text-zinc-500">sin errores ni costos ocultos.</span>
         </h1>
 
-        <p class="text-sm sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-7 sm:mb-9 leading-relaxed">
+        <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-9 leading-relaxed">
           Asesoramiento integral para PyMEs y particulares: clasificación arancelaria NCM, estructura real de costos e intervenciones previas. Alta activa ante ARCA para gestionar y oficializar tus operaciones.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mb-10 sm:mb-12">
-          <a href="#contacto" class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition inline-flex items-center justify-center">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12">
+          <a href="#contacto" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
             Quiero evaluar mi operación
           </a>
-          <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/70 text-white font-medium text-sm hover:bg-zinc-800 transition inline-flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0 fill-emerald-400" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-            </svg>
+          <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 text-white font-medium text-sm hover:bg-zinc-800 transition">
             Escribime por WhatsApp
           </a>
         </div>
 
-        <!-- 3 Trust Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto pt-6 sm:pt-8 border-t border-zinc-900">
-          <div class="p-3.5 sm:p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
-            <div class="text-base sm:text-lg font-bold text-white">Alta ARCA</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-8 border-t border-zinc-900">
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">Alta ARCA</div>
             <div class="text-xs text-zinc-500 mt-1">Habilitado para oficializar despachos</div>
           </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
-            <div class="text-base sm:text-lg font-bold text-white">Impo / Expo</div>
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">Impo / Expo</div>
             <div class="text-xs text-zinc-500 mt-1">PyMEs, emprendedores y particulares</div>
           </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
-            <div class="text-base sm:text-lg font-bold text-white">100% Directo</div>
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">100% Directo</div>
             <div class="text-xs text-zinc-500 mt-1">Trato personalizado sin intermediarios</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. NUMBERED SERVICES SECTION (01 to 04) -->
-    <section id="servicios" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900">
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
-        <div class="mb-8 sm:mb-12">
+        <div class="mb-12">
           <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Servicios</p>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Qué resolvemos juntos</h2>
-          <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl leading-relaxed">Análisis técnico y operativo para que sepas exactamente qué necesitás y cuánto te cuesta antes de mover un dólar.</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Qué resolvemos juntos</h2>
+          <p class="text-zinc-400 mt-2 max-w-2xl">Análisis técnico y operativo para que sepas exactamente qué necesitás y cuánto te cuesta antes de mover un dólar.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
-          <!-- 01 -->
-          <div class="p-5 sm:p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
-            <div class="text-xs font-mono text-zinc-500 mb-3 sm:mb-4">01</div>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Clasificación Arancelaria (NCM)</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-4 sm:mb-5">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">01</div>
+            <h3 class="text-xl font-bold text-white mb-2">Clasificación Arancelaria (NCM)</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Determinación precisa de la posición arancelaria de tu mercadería, alícuotas de importación/exportación e identificación de intervenciones previas y certificados obligatorios.
             </p>
             <div class="flex flex-wrap gap-2">
@@ -170,11 +134,10 @@
             </div>
           </div>
 
-          <!-- 02 -->
-          <div class="p-5 sm:p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
-            <div class="text-xs font-mono text-zinc-500 mb-3 sm:mb-4">02</div>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Estructura de Costos y Viabilidad</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-4 sm:mb-5">
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">02</div>
+            <h3 class="text-xl font-bold text-white mb-2">Estructura de Costos y Viabilidad</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Simulación financiera real puesta en depósito: FOB, flete, seguro, derechos, tasa de estadística, impuestos internos y gastos locales para validar si el negocio cierra.
             </p>
             <div class="flex flex-wrap gap-2">
@@ -184,11 +147,10 @@
             </div>
           </div>
 
-          <!-- 03 -->
-          <div class="p-5 sm:p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
-            <div class="text-xs font-mono text-zinc-500 mb-3 sm:mb-4">03</div>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Gestión y Oficialización Aduanera</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-4 sm:mb-5">
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">03</div>
+            <h3 class="text-xl font-bold text-white mb-2">Gestión y Oficialización Aduanera</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Operativa aduanera directa con alta activa ante ARCA. Preparación documental, seguimiento en el Sistema Informático Malvina (SIM) y acompañamiento hasta el retiro de la carga.
             </p>
             <div class="flex flex-wrap gap-2">
@@ -198,11 +160,10 @@
             </div>
           </div>
 
-          <!-- 04 -->
-          <div class="p-5 sm:p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
-            <div class="text-xs font-mono text-zinc-500 mb-3 sm:mb-4">04</div>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Consultas para Particulares y Courier</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-4 sm:mb-5">
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">04</div>
+            <h3 class="text-xl font-bold text-white mb-2">Consultas para Particulares y Courier</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Asesoramiento puntual para compras en el exterior, régimen puerta a puerta, courier privado, franquicias, límites permitidos y resolución de envíos retenidos.
             </p>
             <div class="flex flex-wrap gap-2">
@@ -215,125 +176,125 @@
       </div>
     </section>
 
-    <!-- 4. COMPARISON SECTION -->
-    <section class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900 bg-zinc-950">
+    <!-- COMPARATIVA -->
+    <section class="py-20 px-4 sm:px-6 border-b border-zinc-900 bg-zinc-950">
       <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-8 sm:mb-12">
+        <div class="text-center mb-12">
           <h2 class="text-2xl sm:text-3xl font-bold text-white">Por qué analizar antes de operar</h2>
           <p class="text-zinc-400 mt-2 text-sm sm:text-base">La diferencia entre improvisar una compra y planificarla con números reales.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
-          <div class="p-5 sm:p-7 rounded-2xl border border-zinc-800 bg-zinc-900/30">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/30">
             <div class="text-sm font-semibold text-zinc-400 mb-4">Operar sin asesoría previa</div>
             <ul class="space-y-3 text-sm text-zinc-500">
-              <li class="flex gap-2.5"><span class="text-zinc-600 shrink-0">✕</span><span>Costos sorpresa al llegar la mercadería a puerto o aeropuerto.</span></li>
-              <li class="flex gap-2.5"><span class="text-zinc-600 shrink-0">✕</span><span>Retenciones por certificaciones o intervenciones no previstas.</span></li>
-              <li class="flex gap-2.5"><span class="text-zinc-600 shrink-0">✕</span><span>Clasificación NCM errónea que encarece impuestos o genera multas.</span></li>
+              <li class="flex gap-2.5"><span>✕</span><span>Costos sorpresa al llegar la mercadería a puerto o aeropuerto.</span></li>
+              <li class="flex gap-2.5"><span>✕</span><span>Retenciones por certificaciones o intervenciones no previstas.</span></li>
+              <li class="flex gap-2.5"><span>✕</span><span>Clasificación NCM errónea que encarece impuestos o genera multas.</span></li>
             </ul>
           </div>
-          <div class="p-5 sm:p-7 rounded-2xl border border-zinc-600 bg-zinc-900/80">
+          <div class="p-6 rounded-2xl border border-zinc-600 bg-zinc-900/80">
             <div class="text-sm font-semibold text-white mb-4">Operar con planificación Comex</div>
             <ul class="space-y-3 text-sm text-zinc-200">
-              <li class="flex gap-2.5"><span class="text-emerald-400 shrink-0">✓</span><span>Costo final estimado puesto en tu depósito antes de pagar.</span></li>
-              <li class="flex gap-2.5"><span class="text-emerald-400 shrink-0">✓</span><span>Requisitos técnicos y aduaneros validados desde el día uno.</span></li>
-              <li class="flex gap-2.5"><span class="text-emerald-400 shrink-0">✓</span><span>Trato directo y seguimiento claro en cada etapa de la operación.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Costo final estimado puesto en tu depósito antes de pagar.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Requisitos técnicos y aduaneros validados desde el día uno.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Trato directo y seguimiento claro en cada etapa de la operación.</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 3-STEP METHODOLOGY SECTION -->
-    <section id="proceso" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900">
+    <!-- CÓMO TRABAJO -->
+    <section id="proceso" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Metodología</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-7 sm:mb-10">Cómo trabajamos en 3 pasos</h2>
+        <h2 class="text-3xl font-bold text-white mb-10">Cómo trabajamos en 3 pasos</h2>
 
-        <div class="grid md:grid-cols-3 gap-4 sm:gap-6">
-          <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
             <span class="text-xs font-mono text-zinc-500">PASO 01</span>
             <h3 class="text-lg font-bold text-white mt-2 mb-2">Contame tu operación</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Completás el formulario o me escribís por WhatsApp con el producto, país de origen/destino y tu objetivo.</p>
+            <p class="text-sm text-zinc-400">Completás el formulario o me escribís por WhatsApp con el producto, país de origen/destino y tu objetivo.</p>
           </div>
-          <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
             <span class="text-xs font-mono text-zinc-500">PASO 02</span>
             <h3 class="text-lg font-bold text-white mt-2 mb-2">Análisis y costos</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Evaluamos clasificación NCM, intervenciones, impuestos y viabilidad para darte una hoja de ruta realista.</p>
+            <p class="text-sm text-zinc-400">Evaluamos clasificación NCM, intervenciones, impuestos y viabilidad para darte una hoja de ruta realista.</p>
           </div>
-          <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
             <span class="text-xs font-mono text-zinc-500">PASO 03</span>
             <h3 class="text-lg font-bold text-white mt-2 mb-2">Ejecución ordenada</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Si la operación avanza, coordinamos documentación, despacho y seguimiento hasta su liberación.</p>
+            <p class="text-sm text-zinc-400">Si la operación avanza, coordinamos documentación, despacho y seguimiento hasta su liberación.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. PUBLICACIONES (CONNECTED TO REAL FIREBASE FIRESTORE) -->
-    <section id="publicaciones" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900">
+    <!-- PUBLICACIONES -->
+    <section id="publicaciones" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Actualidad y Recursos</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">Artículos, noticias y videos</h2>
+            <h2 class="text-3xl font-bold text-white">Artículos, noticias y videos</h2>
           </div>
 
-          <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0" id="filterButtons">
-            <button type="button" data-filter="todos" class="filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg bg-white text-black font-medium transition">Todos</button>
-            <button type="button" data-filter="articulo" class="filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Artículos</button>
-            <button type="button" data-filter="noticia" class="filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Noticias</button>
-            <button type="button" data-filter="video" class="filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Videos</button>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="filterButtons">
+            <button data-filter="todos" class="filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg bg-white text-black font-medium">Todos</button>
+            <button data-filter="articulo" class="filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Artículos</button>
+            <button data-filter="noticia" class="filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Noticias</button>
+            <button data-filter="video" class="filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Videos</button>
           </div>
         </div>
 
-        <div id="postsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          <p class="text-sm text-zinc-500 col-span-full">Cargando publicaciones...</p>
+        <div id="postsGrid" class="grid md:grid-cols-3 gap-6">
+          <p class="text-sm text-zinc-500 col-span-3">Cargando publicaciones...</p>
         </div>
       </div>
     </section>
 
-    <!-- 7. INTERACTIVE FAQ ACCORDION -->
-    <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900">
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-3xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8 text-center">Preguntas frecuentes</h2>
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">Preguntas frecuentes</h2>
         <div class="space-y-3">
           <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-            <button type="button" class="faq-btn w-full min-h-[52px] px-4 sm:px-5 py-3.5 text-left flex justify-between items-center gap-3 text-sm font-medium text-white hover:bg-zinc-900/60 transition">
-              <span>¿Necesito estar inscripto como importador para empezar?</span>
-              <span class="faq-symbol shrink-0 text-zinc-500 text-lg leading-none">+</span>
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Necesito estar inscripto como importador para empezar?
+              <span class="text-zinc-500 text-lg">+</span>
             </button>
-            <div class="faq-content hidden px-4 sm:px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
               Para importar de forma comercial a tu nombre sí. Si todavía no lo estás, revisamos tu situación fiscal y te guiamos en los pasos previos antes de ejecutar la compra.
             </div>
           </div>
 
           <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-            <button type="button" class="faq-btn w-full min-h-[52px] px-4 sm:px-5 py-3.5 text-left flex justify-between items-center gap-3 text-sm font-medium text-white hover:bg-zinc-900/60 transition">
-              <span>¿Atendés consultas de particulares o envíos por courier?</span>
-              <span class="faq-symbol shrink-0 text-zinc-500 text-lg leading-none">+</span>
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Atendés consultas de particulares o envíos por courier?
+              <span class="text-zinc-500 text-lg">+</span>
             </button>
-            <div class="faq-content hidden px-4 sm:px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
               Sí. Analizo consultas puntuales sobre compras en el exterior, régimen puerta a puerta, courier privado y paquetes retenidos para que sepas qué te conviene hacer.
             </div>
           </div>
 
           <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-            <button type="button" class="faq-btn w-full min-h-[52px] px-4 sm:px-5 py-3.5 text-left flex justify-between items-center gap-3 text-sm font-medium text-white hover:bg-zinc-900/60 transition">
-              <span>¿Podés oficializar el despacho ante Aduana?</span>
-              <span class="faq-symbol shrink-0 text-zinc-500 text-lg leading-none">+</span>
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Podés oficializar el despacho ante Aduana?
+              <span class="text-zinc-500 text-lg">+</span>
             </button>
-            <div class="faq-content hidden px-4 sm:px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
               Sí, estoy dado de alta como despachante ante ARCA y habilitado para gestionar y oficializar operaciones de importación y exportación, además de brindarte el análisis previo de costos y NCM.
             </div>
           </div>
 
           <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-            <button type="button" class="faq-btn w-full min-h-[52px] px-4 sm:px-5 py-3.5 text-left flex justify-between items-center gap-3 text-sm font-medium text-white hover:bg-zinc-900/60 transition">
-              <span>¿Cuánto cuesta el servicio de asesoría o gestión?</span>
-              <span class="faq-symbol shrink-0 text-zinc-500 text-lg leading-none">+</span>
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Cuánto cuesta el servicio de asesoría o gestión?
+              <span class="text-zinc-500 text-lg">+</span>
             </button>
-            <div class="faq-content hidden px-4 sm:px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
               Depende del tipo de consulta o volumen de la operación. Una vez que me contás tu caso, te paso un presupuesto claro junto con el alcance exacto del trabajo.
             </div>
           </div>
@@ -341,35 +302,35 @@
       </div>
     </section>
 
-    <!-- 8. CONTACT SECTION (#contacto) WITH REAL FORMSPREE ENDPOINT -->
-    <section id="contacto" class="py-14 sm:py-20 px-4 sm:px-6">
+    <!-- CONTACTO (FORMSPREE AJAX SIN REDIRECCIÓN) -->
+    <section id="contacto" class="py-20 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto">
-        <div class="p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-zinc-900/70 border border-zinc-800">
-          <div class="text-center mb-6 sm:mb-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">Contame tu operación</h2>
+        <div class="p-6 sm:p-10 rounded-3xl bg-zinc-900/70 border border-zinc-800">
+          <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white">Contame tu operación</h2>
             <p class="text-sm text-zinc-400 mt-2">Completá tus datos y te respondo a la brevedad con los próximos pasos.</p>
           </div>
 
           <form id="contactForm" action="https://formspree.io/f/mjyrevdw" method="POST" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label for="nombre" class="block text-xs text-zinc-400 mb-1.5">Nombre y apellido *</label>
-                <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+                <label class="block text-xs text-zinc-400 mb-1.5">Nombre y apellido *</label>
+                <input type="text" name="nombre" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500" />
               </div>
               <div>
-                <label for="whatsapp" class="block text-xs text-zinc-400 mb-1.5">WhatsApp *</label>
-                <input type="tel" id="whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="+54 9 ..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+                <label class="block text-xs text-zinc-400 mb-1.5">WhatsApp *</label>
+                <input type="tel" name="whatsapp" inputmode="tel" required placeholder="+54 9 ..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label for="email" class="block text-xs text-zinc-400 mb-1.5">Email *</label>
-                <input type="email" id="email" name="email" required autocomplete="email" placeholder="correo@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+                <label class="block text-xs text-zinc-400 mb-1.5">Email *</label>
+                <input type="email" name="email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500" />
               </div>
               <div>
-                <label for="tipo" class="block text-xs text-zinc-400 mb-1.5">Tipo de consulta *</label>
-                <select id="tipo" name="tipo" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500">
+                <label class="block text-xs text-zinc-400 mb-1.5">Tipo de consulta *</label>
+                <select name="tipo" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500">
                   <option value="PyME - Importación">PyME - Importación</option>
                   <option value="PyME - Exportación">PyME - Exportación</option>
                   <option value="Particular / Courier">Particular / Courier</option>
@@ -379,9 +340,9 @@
             </div>
 
             <div>
-              <label for="presupuesto" class="block text-xs text-zinc-400 mb-1.5">Volumen o presupuesto estimado</label>
-              <select id="presupuesto" name="presupuesto" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500">
-                <option value="Solo consulta puntual / asesoría">Solo consulta puntual / asesoría</option>
+              <label class="block text-xs text-zinc-400 mb-1.5">Volumen o presupuesto estimado</label>
+              <select name="presupuesto" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500">
+                <option value="Solo consulta puntual">Solo consulta puntual / asesoría</option>
                 <option value="Menos de USD 5.000">Menos de USD 5.000</option>
                 <option value="USD 5.000 a 15.000">USD 5.000 a 15.000</option>
                 <option value="Más de USD 15.000">Más de USD 15.000</option>
@@ -389,111 +350,99 @@
             </div>
 
             <div>
-              <label for="mensaje" class="block text-xs text-zinc-400 mb-1.5">Contame brevemente qué necesitás *</label>
-              <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Ej: Quiero importar maquinaria desde China y necesito saber NCM y costos puestos en Rosario." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500"></textarea>
+              <label class="block text-xs text-zinc-400 mb-1.5">Contame brevemente qué necesitás *</label>
+              <textarea name="mensaje" rows="3" required placeholder="Ej: Quiero importar maquinaria desde China y necesito saber NCM y costos puestos en Rosario." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm focus:outline-none focus:border-zinc-500"></textarea>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button type="submit" class="w-full sm:flex-1 min-h-[48px] py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
+              <button type="submit" id="submitContactBtn" class="flex-1 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition disabled:opacity-60">
                 Enviar consulta
               </button>
-              <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl border border-zinc-700 text-white text-sm font-medium inline-flex items-center justify-center hover:bg-zinc-800 transition">
+              <a href="https://wa.me/5493412299911" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl border border-zinc-700 text-white text-sm font-medium text-center hover:bg-zinc-800 transition">
                 Ir a WhatsApp
               </a>
             </div>
+
+            <p id="contactStatus" class="hidden text-sm font-medium text-center pt-2"></p>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 9. FOOTER -->
-  <footer class="border-t border-zinc-900 pt-8 pb-24 md:py-10 px-4 sm:px-6 text-xs text-zinc-500">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-900 py-10 px-4 sm:px-6 text-xs text-zinc-500 pb-24 sm:pb-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 Federico Pacheco | Aduana & Comex · Rosario, Argentina</div>
       <div class="flex items-center gap-5">
-        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
-        <a href="https://wa.me/5493412299911" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp</a>
+        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
+        <a href="https://wa.me/5493412299911" target="_blank" rel="noopener" class="hover:text-white transition">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP QUICK-ACTION (MOBILE ONLY) -->
-  <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex."
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Escribir por WhatsApp"
-     class="md:hidden fixed z-30 right-4 bottom-4 w-14 h-14 rounded-full bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-950/60 flex items-center justify-center active:scale-95 transition"
-     style="bottom: max(1rem, env(safe-area-inset-bottom));">
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-    </svg>
+  <!-- BOTÓN FLOTANTE WHATSAPP (SOLO MÓVIL) -->
+  <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener" aria-label="WhatsApp" class="sm:hidden fixed right-4 bottom-5 z-30 w-14 h-14 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center hover:bg-emerald-400 transition">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.07 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.68.97.98-3.59-.24-.37a9.86 9.86 0 01-1.51-5.29c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 6.99c0 5.45-4.44 9.87-9.94 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
   </a>
 
-  <!-- READING MODAL (WITH YOUTUBE SUPPORT) -->
-  <div id="readModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 relative shadow-2xl">
-      <button id="closeReadModal" type="button" aria-label="Cerrar" class="sticky top-0 float-right z-10 w-10 h-10 -mt-1 -mr-1 inline-flex items-center justify-center rounded-full bg-zinc-900/90 text-zinc-300 hover:text-white hover:bg-zinc-800 text-2xl leading-none">&times;</button>
-      <div id="readModalContent"></div>
-    </div>
-  </div>
+  <!-- MODAL ADMIN (FIREBASE REAL) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 relative">
+      <button id="closeAdminModal" class="sticky top-0 float-right text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
 
-  <!-- 10. ADMIN MODAL (REAL FIREBASE AUTH + FIRESTORE) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl">
-      <button id="closeAdminModal" type="button" aria-label="Cerrar" class="sticky top-0 float-right z-10 w-10 h-10 -mt-1 -mr-1 inline-flex items-center justify-center rounded-full bg-zinc-900/90 text-zinc-300 hover:text-white hover:bg-zinc-800 text-2xl leading-none">&times;</button>
-
-      <!-- Login View -->
+      <!-- LOGIN VIEW -->
       <div id="adminLoginView">
-        <h3 class="text-xl font-bold text-white mb-1 pr-10">Panel de Administración</h3>
+        <h3 class="text-xl font-bold text-white mb-1">Panel de Administración</h3>
         <p class="text-xs text-zinc-400 mb-5">Ingresá con tu usuario administrador de Firebase.</p>
         <form id="adminLoginForm" class="space-y-3">
-          <input type="email" id="adminEmail" required placeholder="Correo electrónico" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
-          <input type="password" id="adminPassword" required placeholder="Contraseña" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+          <input type="email" id="adminEmail" required placeholder="Correo electrónico" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
+          <input type="password" id="adminPassword" required placeholder="Contraseña" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
           <p id="adminLoginError" class="text-xs text-red-400 hidden"></p>
-          <button type="submit" class="w-full min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Ingresar</button>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Ingresar</button>
         </form>
       </div>
 
-      <!-- Editor View -->
+      <!-- EDITOR VIEW -->
       <div id="adminEditorView" class="hidden space-y-5">
-        <div class="flex items-start justify-between gap-2 pr-10">
-          <div class="min-w-0">
+        <div class="flex items-center justify-between pr-6">
+          <div>
             <h3 class="text-lg font-bold text-white" id="editorHeading">Nueva publicación</h3>
-            <p class="text-[11px] text-emerald-400 truncate" id="adminUserLabel"></p>
+            <p class="text-[11px] text-emerald-400" id="adminUserLabel"></p>
           </div>
-          <button id="adminLogoutBtn" type="button" class="shrink-0 text-xs text-zinc-400 hover:text-white border border-zinc-800 px-3 min-h-[36px] rounded-lg transition">Salir</button>
+          <button id="adminLogoutBtn" class="text-xs text-zinc-400 hover:text-white border border-zinc-800 px-2.5 py-1 rounded-lg">Cerrar sesión</button>
         </div>
 
         <form id="postForm" class="space-y-3">
           <input type="hidden" id="editPostId" />
-          <input type="text" id="postTitle" required placeholder="Título del artículo, noticia o video" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select id="postCategory" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500">
+          <input type="text" id="postTitle" required placeholder="Título del artículo, noticia o video" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
+          <div class="grid grid-cols-2 gap-3">
+            <select id="postCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm">
               <option value="articulo">Artículo</option>
               <option value="noticia">Noticia</option>
               <option value="video">Video (YouTube)</option>
             </select>
-            <input type="text" id="postDate" placeholder="Ej: Dic 2026" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+            <input type="text" id="postDate" placeholder="Ej: Dic 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
           </div>
-          <input type="url" id="postVideoUrl" placeholder="URL de YouTube (opcional, para videos)" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
-          <textarea id="postContent" rows="4" required placeholder="Escribí el contenido o resumen..." class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500"></textarea>
+          <input type="url" id="postImageUrl" placeholder="URL de imagen de portada (opcional, JPEG/JPG)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
+          <input type="url" id="postVideoUrl" placeholder="URL de YouTube (opcional, para videos)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm" />
+          <textarea id="postContent" rows="4" required placeholder="Escribí el contenido completo del artículo..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base sm:text-sm"></textarea>
           <p id="postStatusMsg" class="text-xs hidden"></p>
           <div class="flex gap-2">
-            <button type="submit" id="savePostBtn" class="flex-1 min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Publicar</button>
-            <button type="button" id="cancelEditBtn" class="hidden min-h-[48px] px-4 py-3 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800 transition">Cancelar</button>
+            <button type="submit" id="savePostBtn" class="flex-1 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Publicar</button>
+            <button type="button" id="cancelEditBtn" class="hidden px-4 py-2.5 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800">Cancelar</button>
           </div>
         </form>
 
         <div class="pt-4 border-t border-zinc-800">
           <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Publicaciones actuales</h4>
-          <div id="adminPostsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
+          <div id="adminPostsList" class="space-y-2 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FIREBASE v10 MODULAR SCRIPT -->
+  <!-- SCRIPT PRINCIPAL CON FIREBASE + FORMSPREE AJAX -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -513,53 +462,61 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // --- Mobile Menu ---
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    // Menú móvil
     const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.toggle('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // --- FAQ Accordion ---
+    // FAQ
     document.querySelectorAll('.faq-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const content = btn.nextElementSibling;
-        const symbol = btn.querySelector('.faq-symbol');
-        const isHidden = content.classList.contains('hidden');
-        content.classList.toggle('hidden', !isHidden);
-        symbol.textContent = isHidden ? '−' : '+';
+        const icon = btn.querySelector('span');
+        content.classList.toggle('hidden');
+        icon.textContent = content.classList.contains('hidden') ? '+' : '−';
       });
     });
 
-    // --- Posts State ---
+    // Formulario Formspree AJAX (sin salir de la página)
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    const submitBtn = document.getElementById('submitContactBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      contactStatus.classList.add('hidden');
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          contactStatus.textContent = '¡Formulario enviado con éxito! Te respondo a la brevedad.';
+          contactStatus.className = 'text-sm font-medium text-center pt-2 text-emerald-400';
+          contactForm.reset();
+        } else {
+          throw new Error('Error en el envío');
+        }
+      } catch (err) {
+        contactStatus.textContent = 'Hubo un problema al enviar. Probá de nuevo o escribime por WhatsApp.';
+        contactStatus.className = 'text-sm font-medium text-center pt-2 text-red-400';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar consulta';
+      }
+    });
+
+    // Publicaciones
     let posts = [];
     let currentFilter = 'todos';
 
     function escapeHtml(str = '') {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function getEmbedUrl(url) {
-      if (!url) return '';
-      if (url.includes('youtube.com/embed/')) return url;
-      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
-    }
-
-    function getCategoryLabel(cat) {
-      if (cat === 'articulo') return 'Artículo';
-      if (cat === 'noticia') return 'Noticia';
-      if (cat === 'video') return 'Video';
-      return cat;
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     async function loadPosts() {
@@ -571,7 +528,7 @@
         renderPosts();
       } catch (err) {
         console.error(err);
-        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Todavía no hay publicaciones cargadas.</p>`;
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-3">Todavía no hay publicaciones cargadas.</p>`;
       }
     }
 
@@ -580,27 +537,26 @@
       const filtered = currentFilter === 'todos' ? posts : posts.filter(p => p.category === currentFilter);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Todavía no hay publicaciones en esta categoría.</p>`;
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-3">Todavía no hay publicaciones en esta categoría.</p>`;
       } else {
         grid.innerHTML = filtered.map(post => `
-          <article class="flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition">
+          <a href="articulo.html?id=${encodeURIComponent(post.id)}" class="group flex flex-col justify-between rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 overflow-hidden transition">
             <div>
-              <div class="flex items-center justify-between text-xs mb-3">
-                <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(getCategoryLabel(post.category))}</span>
-                <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
+              ${post.imageUrl ? `<div class="aspect-video w-full overflow-hidden bg-zinc-950 border-b border-zinc-800"><img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" /></div>` : ''}
+              <div class="p-6 pb-2">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(post.category)}</span>
+                  <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2 leading-snug group-hover:text-zinc-200 transition">${escapeHtml(post.title)}</h3>
+                <p class="text-sm text-zinc-400 line-clamp-3">${escapeHtml(post.content)}</p>
               </div>
-              <h3 class="text-lg font-bold text-white mb-2 leading-snug">${escapeHtml(post.title)}</h3>
-              <p class="text-sm text-zinc-400 line-clamp-3 leading-relaxed">${escapeHtml(post.content)}</p>
             </div>
-            <button type="button" data-open-id="${escapeHtml(post.id)}" class="open-post-btn mt-4 min-h-[40px] text-xs font-semibold text-white hover:text-zinc-300 text-left inline-flex items-center gap-1">
-              ${post.category === 'video' ? 'Ver video y detalle →' : 'Leer más →'}
-            </button>
-          </article>
+            <div class="px-6 pb-6 pt-4 text-xs font-semibold text-white group-hover:translate-x-1 transition-transform">
+              Leer nota completa →
+            </div>
+          </a>
         `).join('');
-
-        document.querySelectorAll('.open-post-btn').forEach(btn => {
-          btn.addEventListener('click', () => openPost(btn.dataset.openId));
-        });
       }
 
       renderAdminList();
@@ -615,104 +571,60 @@
       list.innerHTML = posts.map(p => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
           <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
-          <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[34px] px-2">Editar</button>
-          <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[34px] px-2">Borrar</button>
+          <button data-edit-id="${p.id}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0">Editar</button>
+          <button data-del-id="${p.id}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0">Borrar</button>
         </div>
       `).join('');
 
-      document.querySelectorAll('.edit-post-btn').forEach(btn => {
-        btn.addEventListener('click', () => startEditPost(btn.dataset.editId));
-      });
-      document.querySelectorAll('.del-post-btn').forEach(btn => {
-        btn.addEventListener('click', () => removePost(btn.dataset.delId));
-      });
+      document.querySelectorAll('.edit-post-btn').forEach(btn => btn.addEventListener('click', () => startEditPost(btn.dataset.editId)));
+      document.querySelectorAll('.del-post-btn').forEach(btn => btn.addEventListener('click', () => removePost(btn.dataset.delId)));
     }
 
-    // --- Reading Modal ---
-    const readModal = document.getElementById('readModal');
-    const readModalContent = document.getElementById('readModalContent');
-
-    function openPost(id) {
-      const post = posts.find(p => p.id === id);
-      if (!post) return;
-      const embed = getEmbedUrl(post.videoUrl);
-      readModalContent.innerHTML = `
-        <div class="text-xs text-zinc-400 uppercase tracking-wider mb-2 pr-10">${escapeHtml(getCategoryLabel(post.category))} · ${escapeHtml(post.date || '')}</div>
-        <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 leading-tight">${escapeHtml(post.title)}</h3>
-        ${embed ? `<div class="aspect-video mb-5 rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950"><iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>` : ''}
-        <p class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
-      `;
-      readModal.classList.remove('hidden');
-    }
-
-    function closeReadModal() {
-      readModal.classList.add('hidden');
-      readModalContent.innerHTML = '';
-    }
-    document.getElementById('closeReadModal').addEventListener('click', closeReadModal);
-    readModal.addEventListener('click', (e) => { if (e.target === readModal) closeReadModal(); });
-
-    // --- Category Filters ---
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentFilter = btn.dataset.filter;
         document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition';
+          b.className = 'filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white';
         });
-        btn.className = 'filter-btn shrink-0 whitespace-nowrap text-xs px-3.5 min-h-[38px] rounded-lg bg-white text-black font-medium transition';
+        btn.className = 'filter-btn shrink-0 text-xs px-3.5 py-2 rounded-lg bg-white text-black font-medium';
         renderPosts();
       });
     });
 
-    // --- Admin Modal & Firebase Authentication ---
+    // Admin modal
     const adminModal = document.getElementById('adminModal');
-    const adminLoginView = document.getElementById('adminLoginView');
-    const adminEditorView = document.getElementById('adminEditorView');
-    const adminUserLabel = document.getElementById('adminUserLabel');
-    const adminLoginError = document.getElementById('adminLoginError');
+    const loginView = document.getElementById('adminLoginView');
+    const editorView = document.getElementById('adminEditorView');
+    const loginError = document.getElementById('adminLoginError');
     const postStatusMsg = document.getElementById('postStatusMsg');
 
     document.getElementById('openAdminBtn').addEventListener('click', () => adminModal.classList.remove('hidden'));
     document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
-    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        adminLoginView.classList.add('hidden');
-        adminEditorView.classList.remove('hidden');
-        adminUserLabel.textContent = `Sesión activa: ${user.email}`;
+        loginView.classList.add('hidden');
+        editorView.classList.remove('hidden');
+        document.getElementById('adminUserLabel').textContent = `Sesión activa: ${user.email}`;
       } else {
-        adminEditorView.classList.add('hidden');
-        adminLoginView.classList.remove('hidden');
+        editorView.classList.add('hidden');
+        loginView.classList.remove('hidden');
       }
     });
 
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      adminLoginError.classList.add('hidden');
-      const email = document.getElementById('adminEmail').value.trim();
-      const password = document.getElementById('adminPassword').value;
-
+      loginError.classList.add('hidden');
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value.trim(), document.getElementById('adminPassword').value);
         e.target.reset();
       } catch (err) {
-        adminLoginError.textContent = 'Correo o contraseña incorrectos.';
-        adminLoginError.classList.remove('hidden');
+        loginError.textContent = 'Correo o contraseña incorrectos.';
+        loginError.classList.remove('hidden');
       }
     });
 
-    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
-      resetEditorForm();
-      await signOut(auth);
-    });
-
-    function showStatus(text, isError = false) {
-      postStatusMsg.textContent = text;
-      postStatusMsg.className = `text-xs ${isError ? 'text-red-400' : 'text-emerald-400'}`;
-      postStatusMsg.classList.remove('hidden');
-      setTimeout(() => postStatusMsg.classList.add('hidden'), 3500);
-    }
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => await signOut(auth));
 
     function startEditPost(id) {
       const post = posts.find(p => p.id === id);
@@ -721,6 +633,7 @@
       document.getElementById('postTitle').value = post.title;
       document.getElementById('postCategory').value = post.category;
       document.getElementById('postDate').value = post.date || '';
+      document.getElementById('postImageUrl').value = post.imageUrl || '';
       document.getElementById('postVideoUrl').value = post.videoUrl || '';
       document.getElementById('postContent').value = post.content;
       document.getElementById('editorHeading').textContent = 'Editar publicación';
@@ -739,13 +652,12 @@
     document.getElementById('cancelEditBtn').addEventListener('click', resetEditorForm);
 
     async function removePost(id) {
+      if (!confirm('¿Seguro que querés borrar esta publicación?')) return;
       try {
         await deleteDoc(doc(db, "posts", id));
-        showStatus('Publicación eliminada.');
         await loadPosts();
       } catch (err) {
-        console.error(err);
-        showStatus('Error al borrar. Verificá tu sesión y reglas de Firestore.', true);
+        alert('Error al borrar. Verificá tu sesión y reglas de Firestore.');
       }
     }
 
@@ -756,31 +668,32 @@
         title: document.getElementById('postTitle').value.trim(),
         category: document.getElementById('postCategory').value,
         date: document.getElementById('postDate').value.trim() || 'Dic 2026',
+        imageUrl: document.getElementById('postImageUrl').value.trim(),
         videoUrl: document.getElementById('postVideoUrl').value.trim(),
         content: document.getElementById('postContent').value.trim()
       };
 
       postStatusMsg.classList.remove('hidden');
       postStatusMsg.className = 'text-xs text-zinc-400';
-      postStatusMsg.textContent = 'Guardando en Firestore...';
+      postStatusMsg.textContent = 'Guardando...';
 
       try {
         if (editId) {
           await updateDoc(doc(db, "posts", editId), payload);
-          showStatus('Publicación actualizada correctamente.');
+          postStatusMsg.textContent = 'Publicación actualizada.';
         } else {
-          await addDoc(collection(db, "posts"), { ...payload, createdAt: serverTimestamp() });
-          showStatus('Publicación creada y visible en vivo.');
+          await addDoc(collection(db, "posts"), { ...payload, publicadoIG: false, createdAt: serverTimestamp() });
+          postStatusMsg.textContent = 'Publicación creada en vivo.';
         }
+        postStatusMsg.className = 'text-xs text-emerald-400';
         resetEditorForm();
         await loadPosts();
       } catch (err) {
-        console.error(err);
-        showStatus('No se pudo guardar. Revisá tu sesión y reglas de Firestore.', true);
+        postStatusMsg.className = 'text-xs text-red-400';
+        postStatusMsg.textContent = 'No se pudo guardar. Revisá tu sesión y reglas de Firestore.';
       }
     });
 
-    // Initial load from Firestore
     loadPosts();
   </script>
 </body>
