@@ -1,54 +1,102 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artículo | Federico Pacheco - Aduana & Comex</title>
+  <title>Artículo | Federico Pacheco - Aduana &amp; Comex</title>
+  <meta name="description" content="Publicaciones, noticias y análisis sobre comercio exterior, clasificación NCM y operativa aduanera en Argentina." />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { accent: '#3b82f6' }
+        }
+      }
+    }
   </script>
+
   <style>
-    body { background-color: #09090b; color: #f4f4f5; }
-    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass {
+      background: rgba(24, 24, 27, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .badge {
+      border: 1px solid rgba(63, 63, 70, 0.8);
+      background: rgba(24, 24, 27, 0.8);
+    }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
 
-  <!-- HEADER -->
+  <!-- FIXED GLASS HEADER -->
   <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 font-bold tracking-tight text-white">
-        <span class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold">FP</span>
-        <span class="text-sm sm:text-base">Federico Pacheco</span>
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-white group min-w-0">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold group-hover:bg-zinc-200 transition">FP</span>
+        <span class="text-sm sm:text-base truncate">
+          Federico Pacheco
+          <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana &amp; Comex</span>
+        </span>
       </a>
-      <a href="index.html#publicaciones" class="text-xs sm:text-sm text-zinc-400 hover:text-white transition">
-        ← Volver a publicaciones
+
+      <a href="/#publicaciones" class="shrink-0 text-xs sm:text-sm text-zinc-400 hover:text-white transition inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800/80 hover:border-zinc-600">
+        <span>←</span>
+        <span class="hidden sm:inline">Volver a publicaciones</span>
+        <span class="sm:hidden">Volver</span>
       </a>
     </div>
   </header>
 
-  <!-- CONTENIDO -->
-  <main class="flex-1 pt-28 pb-20 px-4 sm:px-6">
-    <article id="articleContainer" class="max-w-3xl mx-auto">
-      <p class="text-sm text-zinc-500">Cargando artículo...</p>
+  <!-- MAIN CONTENT WITH SUBTLE BLUE RADIAL GRADIENT -->
+  <main class="flex-1 pt-24 pb-16 sm:pt-32 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.12),_transparent_55%)] pointer-events-none"></div>
+
+    <article id="articleContainer" class="relative max-w-3xl mx-auto">
+      <!-- Loading State -->
+      <div class="animate-pulse space-y-5 pt-4">
+        <div class="flex items-center gap-3">
+          <div class="h-6 w-20 rounded-md bg-zinc-800"></div>
+          <div class="h-4 w-24 rounded bg-zinc-800/70"></div>
+        </div>
+        <div class="h-10 sm:h-12 w-4/5 rounded-xl bg-zinc-800"></div>
+        <div class="h-64 w-full rounded-2xl bg-zinc-900 border border-zinc-800"></div>
+        <div class="space-y-3 pt-2">
+          <div class="h-4 w-full rounded bg-zinc-800/60"></div>
+          <div class="h-4 w-11/12 rounded bg-zinc-800/60"></div>
+          <div class="h-4 w-3/4 rounded bg-zinc-800/60"></div>
+        </div>
+      </div>
     </article>
   </main>
 
   <!-- FOOTER -->
   <footer class="border-t border-zinc-900 py-8 px-4 sm:px-6 text-xs text-zinc-500">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>© 2026 Federico Pacheco | Aduana & Comex</div>
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
       <div class="flex items-center gap-5">
-        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
-        <a href="index.html#contacto" class="hover:text-white transition">Consultar</a>
+        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
+        <a href="/#contacto" class="hover:text-white transition">Consultar</a>
       </div>
     </div>
   </footer>
 
+  <!-- FIREBASE v10 MODULAR (FIRESTORE) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -67,7 +115,16 @@
     const db = getFirestore(app);
 
     function escapeHtml(str = '') {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'articulo') return 'Artículo';
+      if (cat === 'noticia') return 'Noticia';
+      if (cat === 'video') return 'Video';
+      return cat || 'Artículo';
     }
 
     function getEmbedUrl(url) {
@@ -77,41 +134,85 @@
       return match ? `https://www.youtube.com/embed/${match[1]}` : url;
     }
 
+    function renderFallback(title, description) {
+      const container = document.getElementById('articleContainer');
+      container.innerHTML = `
+        <div class="p-8 sm:p-12 rounded-3xl bg-zinc-900/60 border border-zinc-800 text-center max-w-xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge text-xs text-zinc-300 mb-5">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            Aduana &amp; Comex
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white mb-3">${escapeHtml(title)}</h1>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">${escapeHtml(description)}</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="/#publicaciones" class="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition inline-flex items-center justify-center">
+              Ver publicaciones
+            </a>
+            <a href="/#contacto" class="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl border border-zinc-700 text-white font-medium text-sm hover:bg-zinc-800 transition inline-flex items-center justify-center">
+              Hacer una consulta
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
     async function loadArticle() {
       const container = document.getElementById('articleContainer');
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
 
       if (!id) {
-        container.innerHTML = `<p class="text-zinc-400">No se especificó ningún artículo. <a href="index.html#publicaciones" class="text-white underline">Volvé al inicio</a>.</p>`;
+        renderFallback(
+          'Seleccioná una publicación para leer',
+          'Esta página muestra el contenido completo de cada artículo, noticia o video. Volvé al listado principal para elegir una nota.'
+        );
         return;
       }
 
       try {
         const snap = await getDoc(doc(db, "posts", id));
         if (!snap.exists()) {
-          container.innerHTML = `<p class="text-zinc-400">Esta publicación no existe o fue eliminada. <a href="index.html#publicaciones" class="text-white underline">Volvé al inicio</a>.</p>`;
+          renderFallback(
+            'Publicación no encontrada',
+            'Es posible que este artículo haya sido eliminado o que el enlace sea incorrecto. Podés explorar el resto de las notas en la portada.'
+          );
           return;
         }
 
         const post = snap.data();
-        document.title = `${post.title} | Federico Pacheco`;
+        document.title = `${post.title} | Federico Pacheco - Aduana & Comex`;
+
         const embed = getEmbedUrl(post.videoUrl);
         const shareText = encodeURIComponent(`${post.title} - ${window.location.href}`);
 
         container.innerHTML = `
-          <div class="flex items-center gap-3 text-xs mb-4">
-            <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(post.category || 'Artículo')}</span>
+          <div class="flex flex-wrap items-center gap-3 text-xs mb-5">
+            <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 uppercase tracking-wide font-medium">
+              ${escapeHtml(getCategoryLabel(post.category))}
+            </span>
             <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-8">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12] mb-8">
             ${escapeHtml(post.title)}
           </h1>
 
-          ${post.imageUrl ? `<div class="rounded-2xl overflow-hidden border border-zinc-800 mb-8 bg-zinc-950"><img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" class="w-full max-h-[480px] object-cover" /></div>` : ''}
+          ${post.imageUrl ? `
+            <div class="rounded-2xl overflow-hidden border border-zinc-800 mb-8 bg-zinc-950">
+              <img
+                src="${escapeHtml(post.imageUrl)}"
+                alt="${escapeHtml(post.title)}"
+                class="w-full max-h-[480px] object-cover"
+                onerror="this.parentElement.style.display='none'"
+              />
+            </div>
+          ` : ''}
 
-          ${embed ? `<div class="aspect-video mb-8 rounded-2xl overflow-hidden border border-zinc-800"><iframe src="${embed}" class="w-full h-full" allowfullscreen></iframe></div>` : ''}
+          ${embed ? `
+            <div class="aspect-video mb-8 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950">
+              <iframe src="${escapeHtml(embed)}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+            </div>
+          ` : ''}
 
           <div class="text-base sm:text-lg text-zinc-300 leading-relaxed whitespace-pre-line mb-12">
             ${escapeHtml(post.content)}
@@ -119,27 +220,44 @@
 
           <div class="pt-8 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex flex-wrap gap-3">
-              <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+              <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer" class="min-h-[42px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition inline-flex items-center gap-2">
                 Compartir por WhatsApp
               </a>
-              <button id="copyLinkBtn" class="px-4 py-2.5 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-medium transition">
+              <button id="copyLinkBtn" type="button" class="min-h-[42px] px-4 py-2.5 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-medium transition">
                 Copiar enlace
               </button>
             </div>
-            <a href="index.html#contacto" class="text-xs font-semibold text-white hover:text-zinc-300">
+            <a href="/#contacto" class="text-xs sm:text-sm font-semibold text-white hover:text-zinc-300 transition">
               ¿Necesitás asesoría sobre este tema? →
             </a>
           </div>
         `;
 
-        document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-          await navigator.clipboard.writeText(window.location.href);
-          document.getElementById('copyLinkBtn').textContent = '¡Enlace copiado!';
-          setTimeout(() => document.getElementById('copyLinkBtn').textContent = 'Copiar enlace', 2000);
+        const copyBtn = document.getElementById('copyLinkBtn');
+        copyBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = window.location.href;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyBtn.textContent = '¡Enlace copiado!';
+            copyBtn.classList.add('border-emerald-500/60', 'text-emerald-400');
+          } catch (err) {
+            copyBtn.textContent = 'No se pudo copiar';
+          }
+          document.body.removeChild(tempInput);
+          setTimeout(() => {
+            copyBtn.textContent = 'Copiar enlace';
+            copyBtn.classList.remove('border-emerald-500/60', 'text-emerald-400');
+          }, 2200);
         });
       } catch (err) {
         console.error(err);
-        container.innerHTML = `<p class="text-zinc-400">Error al cargar la publicación.</p>`;
+        renderFallback(
+          'Error al cargar la publicación',
+          'Ocurrió un problema al conectar con la base de datos. Por favor, intentá de nuevo en unos segundos.'
+        );
       }
     }
 
