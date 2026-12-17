@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Federico Pacheco | Aduana & Comex</title>
+  <meta name="description" content="Asesoría en comercio exterior, clasificación NCM, estructura de costos y despacho aduanero para PyMEs y particulares en Argentina." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            accent: '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; }
+    .glass { background: rgba(24, 24, 27, 0.72); backdrop-filter: blur(12px); }
+    .badge { border: 1px solid rgba(63, 63, 70, 0.8); background: rgba(24, 24, 27, 0.8); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-500/30 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold tracking-tight text-white">
+        <span class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold">FP</span>
+        <span class="text-sm sm:text-base">Federico Pacheco <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana & Comex</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#servicios" class="hover:text-white transition">Servicios</a>
+        <a href="#proceso" class="hover:text-white transition">Cómo trabajo</a>
+        <a href="#publicaciones" class="hover:text-white transition">Publicaciones</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openAdminBtn" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition">
+          Admin
+        </button>
+        <a href="#contacto" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
+          Consultar
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2 text-zinc-400 hover:text-white" aria-label="Menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENÚ MÓVIL -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-4 space-y-3 text-sm text-zinc-300">
+      <a href="#servicios" class="block hover:text-white">Servicios</a>
+      <a href="#proceso" class="block hover:text-white">Cómo trabajo</a>
+      <a href="#publicaciones" class="block hover:text-white">Publicaciones</a>
+      <a href="#faq" class="block hover:text-white">Preguntas frecuentes</a>
+      <a href="#contacto" class="block text-white font-semibold">Pedir diagnóstico</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge text-xs text-zinc-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Rosario, Argentina · Operativa Impo / Expo en todo el país
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+          Comercio exterior claro, <span class="text-zinc-500">sin errores ni costos ocultos.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-9 leading-relaxed">
+          Asesoramiento integral para PyMEs y particulares: clasificación arancelaria NCM, estructura real de costos e intervenciones previas. Alta activa ante ARCA para gestionar y oficializar tus operaciones.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12">
+          <a href="#contacto" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
+            Quiero evaluar mi operación
+          </a>
+          <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 text-white font-medium text-sm hover:bg-zinc-800 transition">
+            Escribime por WhatsApp
+          </a>
+        </div>
+
+        <!-- SELLOS / MÉTRICAS -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-8 border-t border-zinc-900">
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">Alta ARCA</div>
+            <div class="text-xs text-zinc-500 mt-1">Habilitado para oficializar despachos</div>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">Impo / Expo</div>
+            <div class="text-xs text-zinc-500 mt-1">PyMEs, emprendedores y particulares</div>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
+            <div class="text-lg font-bold text-white">100% Directo</div>
+            <div class="text-xs text-zinc-500 mt-1">Trato personalizado sin intermediarios</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS (ESTILO NUMERADO) -->
+    <section id="servicios" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Servicios</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Qué resolvemos juntos</h2>
+          <p class="text-zinc-400 mt-2 max-w-2xl">Análisis técnico y operativo para que sepas exactamente qué necesitás y cuánto te cuesta antes de mover un dólar.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- 01 -->
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">01</div>
+            <h3 class="text-xl font-bold text-white mb-2">Clasificación Arancelaria (NCM)</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Determinación precisa de la posición arancelaria de tu mercadería, alícuotas de importación/exportación e identificación de intervenciones previas y certificados obligatorios.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">NCM</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Intervenciones</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-95
