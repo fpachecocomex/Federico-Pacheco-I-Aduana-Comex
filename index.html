@@ -14,16 +14,14 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            accent: '#3b82f6',
-          }
+          colors: { accent: '#3b82f6' }
         }
       }
     }
   </script>
   <style>
     body { background-color: #09090b; color: #f4f4f5; }
-    .glass { background: rgba(24, 24, 27, 0.72); backdrop-filter: blur(12px); }
+    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); }
     .badge { border: 1px solid rgba(63, 63, 70, 0.8); background: rgba(24, 24, 27, 0.8); }
   </style>
 </head>
@@ -113,7 +111,7 @@
       </div>
     </section>
 
-    <!-- SERVICIOS (ESTILO NUMERADO) -->
+    <!-- SERVICIOS -->
     <section id="servicios" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <div class="mb-12">
@@ -123,7 +121,6 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- 01 -->
           <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
             <div class="text-xs font-mono text-zinc-500 mb-4">01</div>
             <h3 class="text-xl font-bold text-white mb-2">Clasificación Arancelaria (NCM)</h3>
@@ -133,4 +130,164 @@
             <div class="flex flex-wrap gap-2">
               <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">NCM</span>
               <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Intervenciones</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-95
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Valoración</span>
+            </div>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">02</div>
+            <h3 class="text-xl font-bold text-white mb-2">Estructura de Costos y Viabilidad</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Simulación financiera real puesta en depósito: FOB, flete, seguro, derechos, tasa de estadística, impuestos internos y gastos locales para validar si el negocio cierra.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Costeo Real</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Impuestos</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Incoterms</span>
+            </div>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">03</div>
+            <h3 class="text-xl font-bold text-white mb-2">Gestión y Oficialización Aduanera</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Operativa aduanera directa con alta activa ante ARCA. Preparación documental, seguimiento en el Sistema Informático Malvina (SIM) y acompañamiento hasta el retiro de la carga.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">ARCA</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Operador SIM</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Impo / Expo</span>
+            </div>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
+            <div class="text-xs font-mono text-zinc-500 mb-4">04</div>
+            <h3 class="text-xl font-bold text-white mb-2">Consultas para Particulares y Courier</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Asesoramiento puntual para compras en el exterior, régimen puerta a puerta, courier privado, franquicias, límites permitidos y resolución de envíos retenidos.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Courier</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Puerta a Puerta</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300">Particulares</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section class="py-20 px-4 sm:px-6 border-b border-zinc-900 bg-zinc-950">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Por qué analizar antes de operar</h2>
+          <p class="text-zinc-400 mt-2 text-sm sm:text-base">La diferencia entre improvisar una compra y planificarla con números reales.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/30">
+            <div class="text-sm font-semibold text-zinc-400 mb-4">Operar sin asesoría previa</div>
+            <ul class="space-y-3 text-sm text-zinc-500">
+              <li class="flex gap-2.5"><span>✕</span><span>Costos sorpresa al llegar la mercadería a puerto o aeropuerto.</span></li>
+              <li class="flex gap-2.5"><span>✕</span><span>Retenciones por certificaciones o intervenciones no previstas.</span></li>
+              <li class="flex gap-2.5"><span>✕</span><span>Clasificación NCM errónea que encarece impuestos o genera multas.</span></li>
+            </ul>
+          </div>
+          <div class="p-6 rounded-2xl border border-zinc-600 bg-zinc-900/80">
+            <div class="text-sm font-semibold text-white mb-4">Operar con planificación Comex</div>
+            <ul class="space-y-3 text-sm text-zinc-200">
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Costo final estimado puesto en tu depósito antes de pagar.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Requisitos técnicos y aduaneros validados desde el día uno.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Trato directo y seguimiento claro en cada etapa de la operación.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJO -->
+    <section id="proceso" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-6xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Metodología</p>
+        <h2 class="text-3xl font-bold text-white mb-10">Cómo trabajamos en 3 pasos</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+            <span class="text-xs font-mono text-zinc-500">PASO 01</span>
+            <h3 class="text-lg font-bold text-white mt-2 mb-2">Contame tu operación</h3>
+            <p class="text-sm text-zinc-400">Completás el formulario o me escribís por WhatsApp con el producto, país de origen/destino y tu objetivo.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+            <span class="text-xs font-mono text-zinc-500">PASO 02</span>
+            <h3 class="text-lg font-bold text-white mt-2 mb-2">Análisis y costos</h3>
+            <p class="text-sm text-zinc-400">Evaluamos clasificación NCM, intervenciones, impuestos y viabilidad para darte una hoja de ruta realista.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+            <span class="text-xs font-mono text-zinc-500">PASO 03</span>
+            <h3 class="text-lg font-bold text-white mt-2 mb-2">Ejecución ordenada</h3>
+            <p class="text-sm text-zinc-400">Si la operación avanza, coordinamos documentación, despacho y seguimiento hasta su liberación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICACIONES (CONECTADO A FIRESTORE) -->
+    <section id="publicaciones" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Actualidad y Recursos</p>
+            <h2 class="text-3xl font-bold text-white">Artículos, noticias y videos</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="filterButtons">
+            <button data-filter="todos" class="filter-btn text-xs px-3 py-1.5 rounded-lg bg-white text-black font-medium">Todos</button>
+            <button data-filter="articulo" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Artículos</button>
+            <button data-filter="noticia" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Noticias</button>
+            <button data-filter="video" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white">Videos</button>
+          </div>
+        </div>
+
+        <div id="postsGrid" class="grid md:grid-cols-3 gap-6">
+          <p class="text-sm text-zinc-500 col-span-3">Cargando publicaciones...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">Preguntas frecuentes</h2>
+        <div class="space-y-3">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Necesito estar inscripto como importador para empezar?
+              <span class="text-zinc-500 text-lg">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
+              Para importar de forma comercial a tu nombre sí. Si todavía no lo estás, revisamos tu situación fiscal y te guiamos en los pasos previos antes de ejecutar la compra.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Atendés consultas de particulares o envíos por courier?
+              <span class="text-zinc-500 text-lg">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
+              Sí. Analizo consultas puntuales sobre compras en el exterior, régimen puerta a puerta, courier privado y paquetes retenidos para que sepas qué te conviene hacer.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white">
+              ¿Podés oficializar el despacho ante Aduana?
+              <span class="text-zinc-500 text-lg">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400">
+              Sí, estoy dado de alta como despachante ante ARCA y habilitado para gestionar y oficializar operaciones de importación y exportación, además de brindarte el análisis previo de costos y NCM.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium
