@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Federico Pacheco | Aduana & Comex</title>
+  <title>Federico Pacheco | Aduana &amp; Comex</title>
   <meta name="description" content="Asesoría en comercio exterior, clasificación NCM, estructura de costos y despacho aduanero para PyMEs y particulares en Argentina." />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       theme: {
@@ -19,22 +24,44 @@
       }
     }
   </script>
+
   <style>
-    body { background-color: #09090b; color: #f4f4f5; }
-    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); }
-    .badge { border: 1px solid rgba(63, 63, 70, 0.8); background: rgba(24, 24, 27, 0.8); }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass {
+      background: rgba(24, 24, 27, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .badge {
+      border: 1px solid rgba(63, 63, 70, 0.8);
+      background: rgba(24, 24, 27, 0.8);
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 selection:text-white">
 
-  <!-- HEADER -->
+  <!-- 1. FIXED GLASS HEADER -->
   <header class="fixed top-0 inset-x-0 z-40 glass border-b border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 font-bold tracking-tight text-white">
-        <span class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold">FP</span>
-        <span class="text-sm sm:text-base">Federico Pacheco <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana & Comex</span></span>
+      <a href="#inicio" class="flex items-center gap-2.5 font-bold tracking-tight text-white group">
+        <span class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center text-xs font-extrabold group-hover:bg-zinc-200 transition">FP</span>
+        <span class="text-sm sm:text-base">
+          Federico Pacheco
+          <span class="text-zinc-500 font-normal hidden sm:inline">| Aduana &amp; Comex</span>
+        </span>
       </a>
 
+      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
         <a href="#servicios" class="hover:text-white transition">Servicios</a>
         <a href="#proceso" class="hover:text-white transition">Cómo trabajo</a>
@@ -42,14 +69,15 @@
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
 
+      <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button id="openAdminBtn" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition">
+        <button id="openAdminBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition">
           Admin
         </button>
         <a href="#contacto" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
           Consultar
         </a>
-        <button id="mobileMenuBtn" class="md:hidden p-2 text-zinc-400 hover:text-white" aria-label="Menú">
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 text-zinc-400 hover:text-white" aria-label="Menú">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -57,21 +85,23 @@
       </div>
     </div>
 
-    <!-- MENÚ MÓVIL -->
+    <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950 px-4 py-4 space-y-3 text-sm text-zinc-300">
-      <a href="#servicios" class="block hover:text-white">Servicios</a>
-      <a href="#proceso" class="block hover:text-white">Cómo trabajo</a>
-      <a href="#publicaciones" class="block hover:text-white">Publicaciones</a>
-      <a href="#faq" class="block hover:text-white">Preguntas frecuentes</a>
-      <a href="#contacto" class="block text-white font-semibold">Pedir diagnóstico</a>
+      <a href="#servicios" class="mobile-link block py-1 hover:text-white">Servicios</a>
+      <a href="#proceso" class="mobile-link block py-1 hover:text-white">Cómo trabajo</a>
+      <a href="#publicaciones" class="mobile-link block py-1 hover:text-white">Publicaciones</a>
+      <a href="#faq" class="mobile-link block py-1 hover:text-white">Preguntas frecuentes</a>
+      <a href="#contacto" class="mobile-link block py-1 text-white font-semibold">Pedir diagnóstico</a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 border-b border-zinc-900">
-      <div class="max-w-5xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge text-xs text-zinc-300 mb-6">
+  <main id="inicio">
+    <!-- 2. HERO SECTION -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 border-b border-zinc-900 relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.12),_transparent_55%)] pointer-events-none"></div>
+
+      <div class="relative max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge text-xs text-zinc-300 mb-6">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           Rosario, Argentina · Operativa Impo / Expo en todo el país
         </div>
@@ -88,12 +118,15 @@
           <a href="#contacto" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
             Quiero evaluar mi operación
           </a>
-          <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 text-white font-medium text-sm hover:bg-zinc-800 transition">
+          <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-zinc-800 bg-zinc-900/70 text-white font-medium text-sm hover:bg-zinc-800 transition inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 fill-emerald-400" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
             Escribime por WhatsApp
           </a>
         </div>
 
-        <!-- SELLOS / MÉTRICAS -->
+        <!-- 3 Trust Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-8 border-t border-zinc-900">
           <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/70">
             <div class="text-lg font-bold text-white">Alta ARCA</div>
@@ -111,7 +144,7 @@
       </div>
     </section>
 
-    <!-- SERVICIOS -->
+    <!-- 3. NUMBERED SERVICES SECTION (01 to 04) -->
     <section id="servicios" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <div class="mb-12">
@@ -121,6 +154,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
+          <!-- 01 -->
           <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
             <div class="text-xs font-mono text-zinc-500 mb-4">01</div>
             <h3 class="text-xl font-bold text-white mb-2">Clasificación Arancelaria (NCM)</h3>
@@ -134,6 +168,7 @@
             </div>
           </div>
 
+          <!-- 02 -->
           <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
             <div class="text-xs font-mono text-zinc-500 mb-4">02</div>
             <h3 class="text-xl font-bold text-white mb-2">Estructura de Costos y Viabilidad</h3>
@@ -147,6 +182,7 @@
             </div>
           </div>
 
+          <!-- 03 -->
           <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
             <div class="text-xs font-mono text-zinc-500 mb-4">03</div>
             <h3 class="text-xl font-bold text-white mb-2">Gestión y Oficialización Aduanera</h3>
@@ -160,6 +196,7 @@
             </div>
           </div>
 
+          <!-- 04 -->
           <div class="p-7 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition">
             <div class="text-xs font-mono text-zinc-500 mb-4">04</div>
             <h3 class="text-xl font-bold text-white mb-2">Consultas para Particulares y Courier</h3>
@@ -176,7 +213,7 @@
       </div>
     </section>
 
-    <!-- COMPARATIVA -->
+    <!-- 4. COMPARISON SECTION -->
     <section class="py-20 px-4 sm:px-6 border-b border-zinc-900 bg-zinc-950">
       <div class="max-w-5xl mx-auto">
         <div class="text-center mb-12">
@@ -185,17 +222,17 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/30">
+          <div class="p-6 sm:p-7 rounded-2xl border border-zinc-800 bg-zinc-900/30">
             <div class="text-sm font-semibold text-zinc-400 mb-4">Operar sin asesoría previa</div>
-            <ul class="space-y-3 text-sm text-zinc-500">
-              <li class="flex gap-2.5"><span>✕</span><span>Costos sorpresa al llegar la mercadería a puerto o aeropuerto.</span></li>
-              <li class="flex gap-2.5"><span>✕</span><span>Retenciones por certificaciones o intervenciones no previstas.</span></li>
-              <li class="flex gap-2.5"><span>✕</span><span>Clasificación NCM errónea que encarece impuestos o genera multas.</span></li>
+            <ul class="space-y-3.5 text-sm text-zinc-500">
+              <li class="flex gap-2.5"><span class="text-zinc-600">✕</span><span>Costos sorpresa al llegar la mercadería a puerto o aeropuerto.</span></li>
+              <li class="flex gap-2.5"><span class="text-zinc-600">✕</span><span>Retenciones por certificaciones o intervenciones no previstas.</span></li>
+              <li class="flex gap-2.5"><span class="text-zinc-600">✕</span><span>Clasificación NCM errónea que encarece impuestos o genera multas.</span></li>
             </ul>
           </div>
-          <div class="p-6 rounded-2xl border border-zinc-600 bg-zinc-900/80">
+          <div class="p-6 sm:p-7 rounded-2xl border border-zinc-600 bg-zinc-900/80">
             <div class="text-sm font-semibold text-white mb-4">Operar con planificación Comex</div>
-            <ul class="space-y-3 text-sm text-zinc-200">
+            <ul class="space-y-3.5 text-sm text-zinc-200">
               <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Costo final estimado puesto en tu depósito antes de pagar.</span></li>
               <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Requisitos técnicos y aduaneros validados desde el día uno.</span></li>
               <li class="flex gap-2.5"><span class="text-emerald-400">✓</span><span>Trato directo y seguimiento claro en cada etapa de la operación.</span></li>
@@ -205,7 +242,7 @@
       </div>
     </section>
 
-    <!-- CÓMO TRABAJO -->
+    <!-- 5. 3-STEP METHODOLOGY SECTION -->
     <section id="proceso" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Metodología</p>
@@ -215,9 +252,527 @@
           <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
             <span class="text-xs font-mono text-zinc-500">PASO 01</span>
             <h3 class="text-lg font-bold text-white mt-2 mb-2">Contame tu operación</h3>
-            <p class="text-sm text-zinc-400">Completás el formulario o me escribís por WhatsApp con el producto, país de origen/destino y tu objetivo.</p>
+            <p class="text-sm text-zinc-400 leading-relaxed">Completás el formulario o me escribís por WhatsApp con el producto, país de origen/destino y tu objetivo.</p>
           </div>
           <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
             <span class="text-xs font-mono text-zinc-500">PASO 02</span>
             <h3 class="text-lg font-bold text-white mt-2 mb-2">Análisis y costos</h3>
-            <p class="text-sm text-zinc-400">Evaluamos clasificación NCM, intervenciones, impuestos y viabilidad para darte
+            <p class="text-sm text-zinc-400 leading-relaxed">Evaluamos clasificación NCM, intervenciones, impuestos y viabilidad para darte una hoja de ruta realista.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800">
+            <span class="text-xs font-mono text-zinc-500">PASO 03</span>
+            <h3 class="text-lg font-bold text-white mt-2 mb-2">Ejecución ordenada</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Si la operación avanza, coordinamos documentación, despacho y seguimiento hasta su liberación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE ARTICLES, NEWS & VIDEOS -->
+    <section id="publicaciones" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">Actualidad y Recursos</p>
+            <h2 class="text-3xl font-bold text-white">Artículos, noticias y videos</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="filterButtons">
+            <button type="button" data-filter="todos" class="filter-btn text-xs px-3 py-1.5 rounded-lg bg-white text-black font-medium transition">Todos</button>
+            <button type="button" data-filter="articulo" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Artículos</button>
+            <button type="button" data-filter="noticia" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Noticias</button>
+            <button type="button" data-filter="video" class="filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition">Videos</button>
+          </div>
+        </div>
+
+        <div id="postsGrid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE FAQ ACCORDION -->
+    <section id="faq" class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">Preguntas frecuentes</h2>
+        <div class="space-y-3">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white hover:bg-zinc-900/60 transition">
+              <span>¿Necesito estar inscripto como importador para empezar?</span>
+              <span class="faq-symbol text-zinc-500 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+              Para importar de forma comercial a tu nombre sí. Si todavía no lo estás, revisamos tu situación fiscal y te guiamos en los pasos previos antes de ejecutar la compra.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white hover:bg-zinc-900/60 transition">
+              <span>¿Atendés consultas de particulares o envíos por courier?</span>
+              <span class="faq-symbol text-zinc-500 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+              Sí. Analizo consultas puntuales sobre compras en el exterior, régimen puerta a puerta, courier privado y paquetes retenidos para que sepas qué te conviene hacer.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white hover:bg-zinc-900/60 transition">
+              <span>¿Podés oficializar el despacho ante Aduana?</span>
+              <span class="faq-symbol text-zinc-500 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+              Sí, estoy dado de alta como despachante ante ARCA y habilitado para gestionar y oficializar operaciones de importación y exportación, además de brindarte el análisis previo de costos y NCM.
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 text-left flex justify-between items-center text-sm font-medium text-white hover:bg-zinc-900/60 transition">
+              <span>¿Cuánto cuesta el servicio de asesoría o gestión?</span>
+              <span class="faq-symbol text-zinc-500 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-400 leading-relaxed">
+              Depende del tipo de consulta o volumen de la operación. Una vez que me contás tu caso, te paso un presupuesto claro junto con el alcance exacto del trabajo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION (#contacto) -->
+    <section id="contacto" class="py-20 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="p-8 sm:p-10 rounded-3xl bg-zinc-900/70 border border-zinc-800">
+          <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white">Contame tu operación</h2>
+            <p class="text-sm text-zinc-400 mt-2">Completá tus datos y te respondo a la brevedad con los próximos pasos.</p>
+          </div>
+
+          <form id="contactForm" action="https://formspree.io/f/TU_ID_AQUI" method="POST" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombre" class="block text-xs text-zinc-400 mb-1.5">Nombre y apellido *</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+              </div>
+              <div>
+                <label for="whatsapp" class="block text-xs text-zinc-400 mb-1.5">WhatsApp *</label>
+                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+54 9 ..." class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-xs text-zinc-400 mb-1.5">Email *</label>
+                <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+              </div>
+              <div>
+                <label for="tipo" class="block text-xs text-zinc-400 mb-1.5">Tipo de consulta *</label>
+                <select id="tipo" name="tipo" required class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500">
+                  <option value="PyME - Importación">PyME - Importación</option>
+                  <option value="PyME - Exportación">PyME - Exportación</option>
+                  <option value="Particular / Courier">Particular / Courier</option>
+                  <option value="Clasificación NCM / Costos">Clasificación NCM / Costos</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="presupuesto" class="block text-xs text-zinc-400 mb-1.5">Volumen o presupuesto estimado</label>
+              <select id="presupuesto" name="presupuesto" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500">
+                <option value="Solo consulta puntual / asesoría">Solo consulta puntual / asesoría</option>
+                <option value="Menos de USD 5.000">Menos de USD 5.000</option>
+                <option value="USD 5.000 a 15.000">USD 5.000 a 15.000</option>
+                <option value="Más de USD 15.000">Más de USD 15.000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-xs text-zinc-400 mb-1.5">Contame brevemente qué necesitás *</label>
+              <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Ej: Quiero importar maquinaria desde China y necesito saber NCM y costos puestos en Rosario." class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
+                Enviar consulta
+              </button>
+              <a id="directWaBtn" href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-zinc-700 text-white text-sm font-medium text-center hover:bg-zinc-800 transition">
+                Ir a WhatsApp
+              </a>
+            </div>
+          </form>
+
+          <!-- Confirmation Feedback -->
+          <div id="contactSuccess" class="hidden text-center py-6 space-y-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Consulta preparada</h3>
+            <p class="text-sm text-zinc-400 max-w-md mx-auto">
+              En producción se envía directo a tu correo vía Formspree. También podés enviarla ahora mismo prellenada por WhatsApp.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+              <a id="waPrefillLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition">
+                Abrir en WhatsApp
+              </a>
+              <button id="resetContactBtn" type="button" class="px-5 py-2.5 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800 transition">
+                Enviar otra consulta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="border-t border-zinc-900 py-10 px-4 sm:px-6 text-xs text-zinc-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 Federico Pacheco | Aduana &amp; Comex · Rosario, Argentina</div>
+      <div class="flex items-center gap-5">
+        <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@fpacheco.comex)</a>
+        <a href="https://wa.me/5493412299911" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- READING MODAL (WITH YOUTUBE SUPPORT) -->
+  <div id="readModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button id="closeReadModal" type="button" aria-label="Cerrar" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl leading-none px-2">&times;</button>
+      <div id="readModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 10. FUNCTIONAL ADMIN MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button id="closeAdminModal" type="button" aria-label="Cerrar" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl leading-none px-2">&times;</button>
+
+      <!-- Login View -->
+      <div id="adminLoginView">
+        <h3 class="text-xl font-bold text-white mb-1">Panel de Administración</h3>
+        <p class="text-xs text-zinc-400 mb-4">Ingresá con cualquier correo y contraseña para probar el editor en vivo en esta vista previa.</p>
+        <form id="adminLoginForm" class="space-y-3">
+          <input type="email" id="adminEmail" required placeholder="Correo electrónico" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <input type="password" id="adminPassword" required minlength="4" placeholder="Contraseña" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Ingresar</button>
+        </form>
+      </div>
+
+      <!-- Editor View -->
+      <div id="adminEditorView" class="hidden space-y-5">
+        <div class="flex items-center justify-between pr-8">
+          <div>
+            <h3 class="text-lg font-bold text-white" id="editorHeading">Nueva publicación</h3>
+            <p class="text-[11px] text-emerald-400" id="adminUserLabel"></p>
+          </div>
+          <button id="adminLogoutBtn" type="button" class="text-xs text-zinc-400 hover:text-white border border-zinc-800 px-2.5 py-1 rounded-lg transition">Cerrar sesión</button>
+        </div>
+
+        <form id="postForm" class="space-y-3">
+          <input type="hidden" id="editPostId" />
+          <input type="text" id="postTitle" required placeholder="Título del artículo, noticia o video" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <div class="grid grid-cols-2 gap-3">
+            <select id="postCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500">
+              <option value="articulo">Artículo</option>
+              <option value="noticia">Noticia</option>
+              <option value="video">Video (YouTube)</option>
+            </select>
+            <input type="text" id="postDate" placeholder="Ej: Dic 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          </div>
+          <input type="url" id="postVideoUrl" placeholder="URL de YouTube (opcional, para videos)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+          <textarea id="postContent" rows="4" required placeholder="Escribí el contenido o resumen..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500"></textarea>
+          <p id="postStatusMsg" class="text-xs hidden"></p>
+          <div class="flex gap-2">
+            <button type="submit" id="savePostBtn" class="flex-1 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Publicar</button>
+            <button type="button" id="cancelEditBtn" class="hidden px-4 py-2.5 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800 transition">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="pt-4 border-t border-zinc-800">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Publicaciones actuales</h4>
+          <div id="adminPostsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    // --- Mobile Menu ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // --- FAQ Accordion ---
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const symbol = btn.querySelector('.faq-symbol');
+        const isHidden = content.classList.contains('hidden');
+        content.classList.toggle('hidden', !isHidden);
+        symbol.textContent = isHidden ? '−' : '+';
+      });
+    });
+
+    // --- Posts Data (Local interactive state) ---
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-1',
+        title: '¿Por qué la clasificación NCM define si tu importación es rentable?',
+        category: 'articulo',
+        date: 'Dic 2026',
+        videoUrl: '',
+        content: 'Un error de dos dígitos en la posición arancelaria puede cambiar drásticamente el porcentaje de derechos, activar intervenciones innecesarias o generar multas ante Aduana.\n\nAntes de pedir proforma a tu proveedor o transferir fondos, validá siempre la posición NCM con ficha técnica y catálogo del fabricante.'
+      },
+      {
+        id: 'post-2',
+        title: 'Claves para calcular el costo real puesto en depósito',
+        category: 'noticia',
+        date: 'Dic 2026',
+        videoUrl: '',
+        content: 'El precio FOB del proveedor es apenas el punto de partida. Para saber cuánto te sale realmente la mercadería en Argentina hay que sumar:\n• Flete internacional y seguro.\n• Derechos de importación y tasa de estadística.\n• IVA, IVA adicional y percepciones impositivas.\n• Gastos locales de terminal, depósito o courier.\n\nCon esos números sobre la mesa podés proyectar tu margen real sin sorpresas.'
+      },
+      {
+        id: 'post-3',
+        title: 'Courier vs. Importación formal: ¿cuál te conviene?',
+        category: 'video',
+        date: 'Dic 2026',
+        videoUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        content: 'Repaso práctico sobre límites de peso, valor FOB y cantidad de envíos anuales para decidir cuándo conviene operar por Courier privado y cuándo conviene dar el salto a una importación formal con despacho.'
+      }
+    ];
+
+    let posts = [...DEFAULT_POSTS];
+    let currentFilter = 'todos';
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getEmbedUrl(url) {
+      if (!url) return '';
+      if (url.includes('youtube.com/embed/')) return url;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'articulo') return 'Artículo';
+      if (cat === 'noticia') return 'Noticia';
+      if (cat === 'video') return 'Video';
+      return cat;
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const filtered = currentFilter === 'todos' ? posts : posts.filter(p => p.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-3">Todavía no hay publicaciones en esta categoría.</p>`;
+      } else {
+        grid.innerHTML = filtered.map(post => `
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(getCategoryLabel(post.category))}</span>
+                <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2 leading-snug">${escapeHtml(post.title)}</h3>
+              <p class="text-sm text-zinc-400 line-clamp-3 leading-relaxed">${escapeHtml(post.content)}</p>
+            </div>
+            <button type="button" data-open-id="${escapeHtml(post.id)}" class="open-post-btn mt-5 text-xs font-semibold text-white hover:text-zinc-300 text-left inline-flex items-center gap-1">
+              ${post.category === 'video' ? 'Ver video y detalle →' : 'Leer más →'}
+            </button>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.open-post-btn').forEach(btn => {
+          btn.addEventListener('click', () => openPost(btn.dataset.openId));
+        });
+      }
+
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById('adminPostsList');
+      if (posts.length === 0) {
+        list.innerHTML = `<p class="text-xs text-zinc-500">Sin publicaciones aún.</p>`;
+        return;
+      }
+      list.innerHTML = posts.map(p => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
+          <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
+          <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 px-1">Editar</button>
+          <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 px-1">Borrar</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.edit-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => startEditPost(btn.dataset.editId));
+      });
+      document.querySelectorAll('.del-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => removePost(btn.dataset.delId));
+      });
+    }
+
+    // --- Reading Modal ---
+    const readModal = document.getElementById('readModal');
+    const readModalContent = document.getElementById('readModalContent');
+
+    function openPost(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      const embed = getEmbedUrl(post.videoUrl);
+      readModalContent.innerHTML = `
+        <div class="text-xs text-zinc-400 uppercase tracking-wider mb-2">${escapeHtml(getCategoryLabel(post.category))} · ${escapeHtml(post.date || '')}</div>
+        <h3 class="text-2xl font-bold text-white mb-4 leading-tight">${escapeHtml(post.title)}</h3>
+        ${embed ? `<div class="aspect-video mb-5 rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950"><iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>` : ''}
+        <p class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
+      `;
+      readModal.classList.remove('hidden');
+    }
+
+    function closeReadModal() {
+      readModal.classList.add('hidden');
+      readModalContent.innerHTML = '';
+    }
+    document.getElementById('closeReadModal').addEventListener('click', closeReadModal);
+    readModal.addEventListener('click', (e) => { if (e.target === readModal) closeReadModal(); });
+
+    // --- Category Filters ---
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn text-xs px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-white transition';
+        });
+        btn.className = 'filter-btn text-xs px-3 py-1.5 rounded-lg bg-white text-black font-medium transition';
+        renderPosts();
+      });
+    });
+
+    // --- Contact Form ---
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+    const waPrefillLink = document.getElementById('waPrefillLink');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const presupuesto = document.getElementById('presupuesto').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const txt = `Hola Federico, te escribo desde tu web.\n• Nombre: ${nombre}\n• WhatsApp: ${whatsapp}\n• Email: ${email}\n• Tipo: ${tipo}\n• Volumen/Presupuesto: ${presupuesto}\n• Consulta: ${mensaje}`;
+      waPrefillLink.href = `https://wa.me/5493412299911?text=${encodeURIComponent(txt)}`;
+      contactForm.classList.add('hidden');
+      contactSuccess.classList.remove('hidden');
+    });
+
+    document.getElementById('resetContactBtn').addEventListener('click', () => {
+      contactForm.reset();
+      contactSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // --- Admin Modal (Functional Create / Edit / Delete) ---
+    const adminModal = document.getElementById('adminModal');
+    const adminLoginView = document.getElementById('adminLoginView');
+    const adminEditorView = document.getElementById('adminEditorView');
+    const adminUserLabel = document.getElementById('adminUserLabel');
+    const postStatusMsg = document.getElementById('postStatusMsg');
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => adminModal.classList.remove('hidden'));
+    document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      adminUserLabel.textContent = `Sesión activa: ${email}`;
+      adminLoginView.classList.add('hidden');
+      adminEditorView.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      resetEditorForm();
+      adminEditorView.classList.add('hidden');
+      adminLoginView.classList.remove('hidden');
+    });
+
+    function showStatus(text, isError = false) {
+      postStatusMsg.textContent = text;
+      postStatusMsg.className = `text-xs ${isError ? 'text-red-400' : 'text-emerald-400'}`;
+      postStatusMsg.classList.remove('hidden');
+      setTimeout(() => postStatusMsg.classList.add('hidden'), 3000);
+    }
+
+    function startEditPost(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postTitle').value = post.title;
+      document.getElementById('postCategory').value = post.category;
+      document.getElementById('postDate').value = post.date || '';
+      document.getElementById('postVideoUrl').value = post.videoUrl || '';
+      document.getElementById('postContent').value = post.content;
+      document.getElementById('editorHeading').textContent = 'Editar publicación';
+      document.getElementById('savePostBtn').textContent = 'Guardar cambios';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+
+    function resetEditorForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editPostId').value = '';
+      document.getElementById('editorHeading').textContent = 'Nueva publicación';
+      document.getElementById('savePostBtn').textContent = 'Publicar';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetEditorForm);
+
+    function removePost(id) {
+      posts = posts.filter(p => p.id !== id);
+      renderPosts();
+      showStatus('Publicación eliminada.');
+    }
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editPostId').value;
+      const payload = {
+        title: document.getElementById('postTitle').value.trim(),
+        category: document.getElementById('postCategory').value,
+        date: document.getElementById('postDate').value.trim() || 'Dic 2026',
+        videoUrl: document.getElementById('postVideoUrl').value.trim(),
+        content: document.getElementById('postContent').value.trim()
+      };
+
+      if (editId) {
+        posts = posts.map(p => p.id === editId ? { ...p, ...payload } : p);
+        showStatus('Publicación actualizada correctamente.');
+      } else {
+        posts.unshift({ id: 'post-' + Date.now(), ...payload });
+        showStatus('Publicación creada y visible en el sitio.');
+      }
+
+      resetEditorForm();
+      renderPosts();
+    });
+
+    // Initial render
+    renderPosts();
+  </script>
+</body>
+</html>
