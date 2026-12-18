@@ -72,7 +72,7 @@
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
 
-      <!-- Actions -->
+      <!-- Actions (Sin botón Admin arriba) -->
       <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <a href="#contacto" class="text-xs sm:text-sm font-medium px-3 sm:px-4 min-h-[38px] sm:min-h-0 sm:py-2 inline-flex items-center rounded-lg bg-white text-black hover:bg-zinc-200 transition">
           Consultar
@@ -324,7 +324,7 @@
       </div>
     </section>
 
-    <!-- 7. PUBLICACIONES (CON NUEVA PORTADA POR DEFECTO noticias-portada.jpg) -->
+    <!-- 7. PUBLICACIONES (CONNECTED TO REAL FIREBASE FIRESTORE -> /articulo?id=...) -->
     <section id="publicaciones" class="py-14 sm:py-20 px-4 sm:px-6 border-b border-zinc-900">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-10">
@@ -473,18 +473,23 @@
         </div>
       </div>
 
-      <!-- Social icons -->
+      <!-- High-quality vector SVG social icons -->
       <div class="flex items-center gap-5">
+        <!-- Instagram -->
         <a href="https://instagram.com/fpacheco.comex" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@fpacheco.comex)" class="text-zinc-400 hover:text-white transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
         </a>
+
+        <!-- LinkedIn -->
         <a href="https://www.linkedin.com/in/federico-pacheco-6ba562212" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="text-zinc-400 hover:text-white transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
           </svg>
         </a>
+
+        <!-- Facebook -->
         <a href="https://facebook.com/TU_PAGINA_FACEBOOK" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="text-zinc-400 hover:text-white transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
@@ -492,19 +497,21 @@
         </a>
       </div>
 
+      <!-- Discreet but clearly visible Admin Button -->
       <button id="openAdminBtn" type="button" class="text-xs text-zinc-400 hover:text-white border border-zinc-800 hover:border-zinc-600 px-3 py-1 rounded-lg transition">
         Admin
       </button>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP -->
+  <!-- FLOATING WHATSAPP QUICK-ACTION (OFFICIAL SVG, LARGE & SHARP, DESKTOP & MOBILE) -->
   <a href="https://wa.me/5493412299911?text=Hola%20Federico%2C%20te%20escribo%20desde%20tu%20web%20por%20una%20consulta%20de%20Comex."
      target="_blank"
      rel="noopener noreferrer"
      aria-label="Escribime por WhatsApp"
      class="group fixed z-40 right-5 bottom-5 w-16 h-16 rounded-full bg-[#25D366] text-white shadow-xl shadow-black/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-200"
      style="bottom: max(1.25rem, env(safe-area-inset-bottom));">
+    <!-- Desktop Tooltip -->
     <span class="hidden sm:block pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 absolute right-20 whitespace-nowrap px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white text-xs font-medium shadow-lg">
       Escribime por WhatsApp
     </span>
@@ -513,25 +520,82 @@
     </svg>
   </a>
 
-  <!-- 11. ADMIN MODAL UI -->
+  <!-- 11. ADMIN MODAL (REAL FIREBASE AUTH + FIRESTORE) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl">
       <button id="closeAdminModal" type="button" aria-label="Cerrar" class="sticky top-0 float-right z-10 w-10 h-10 -mt-1 -mr-1 inline-flex items-center justify-center rounded-full bg-zinc-900/90 text-zinc-300 hover:text-white hover:bg-zinc-800 text-2xl leading-none">&times;</button>
 
+      <!-- Login View -->
       <div id="adminLoginView">
         <h3 class="text-xl font-bold text-white mb-1 pr-10">Panel de Administración</h3>
-        <p class="text-xs text-zinc-400 mb-5">Vista previa visual del panel conectado a Firebase.</p>
+        <p class="text-xs text-zinc-400 mb-5">Ingresá con tu usuario administrador de Firebase.</p>
         <form id="adminLoginForm" class="space-y-3">
           <input type="email" id="adminEmail" required placeholder="Correo electrónico" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
           <input type="password" id="adminPassword" required placeholder="Contraseña" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
-          <p id="adminLoginError" class="text-xs text-zinc-400 hidden"></p>
+          <p id="adminLoginError" class="text-xs text-red-400 hidden"></p>
           <button type="submit" class="w-full min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Ingresar</button>
         </form>
+      </div>
+
+      <!-- Editor View -->
+      <div id="adminEditorView" class="hidden space-y-5">
+        <div class="flex items-start justify-between gap-2 pr-10">
+          <div class="min-w-0">
+            <h3 class="text-lg font-bold text-white" id="editorHeading">Nueva publicación</h3>
+            <p class="text-[11px] text-emerald-400 truncate" id="adminUserLabel"></p>
+          </div>
+          <button id="adminLogoutBtn" type="button" class="shrink-0 text-xs text-zinc-400 hover:text-white border border-zinc-800 px-3 min-h-[36px] rounded-lg transition">Salir</button>
+        </div>
+
+        <form id="postForm" class="space-y-3">
+          <input type="hidden" id="editPostId" />
+          <input type="text" id="postTitle" required placeholder="Título del artículo, noticia o video" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="postCategory" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500">
+              <option value="articulo">Artículo</option>
+              <option value="noticia">Noticia</option>
+              <option value="video">Video (YouTube)</option>
+            </select>
+            <input type="text" id="postDate" placeholder="Ej: 18 Dic 2026" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+          </div>
+          <input type="url" id="postImageUrl" placeholder="URL de imagen de portada (opcional, JPEG/JPG)" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+          <input type="url" id="postVideoUrl" placeholder="URL de YouTube (opcional, para videos)" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+          <textarea id="postContent" rows="4" required placeholder="Escribí el contenido completo o resumen..." class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500"></textarea>
+          <p id="postStatusMsg" class="text-xs hidden"></p>
+          <div class="flex gap-2">
+            <button type="submit" id="savePostBtn" class="flex-1 min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">Publicar</button>
+            <button type="button" id="cancelEditBtn" class="hidden min-h-[48px] px-4 py-3 rounded-xl border border-zinc-700 text-zinc-300 text-sm hover:bg-zinc-800 transition">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="pt-4 border-t border-zinc-800">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Publicaciones actuales</h4>
+          <div id="adminPostsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
+  <!-- FIREBASE v10 MODULAR + AJAX FORMSPREE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDW1Y2XCHzrIt10Pc1FlAVpxSxxsGQGU6k",
+      authDomain: "fpacheco-web.firebaseapp.com",
+      projectId: "fpacheco-web",
+      storageBucket: "fpacheco-web.firebasestorage.app",
+      messagingSenderId: "1008972180655",
+      appId: "1:1008972180655:web:da2859a790db92f1beb85a",
+      measurementId: "G-0CCGLRHRE4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     // --- Mobile Menu ---
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -557,7 +621,7 @@
       });
     });
 
-    // --- Formspree AJAX ---
+    // --- Formspree AJAX (No Redirect) ---
     const contactForm = document.getElementById('contactForm');
     const contactStatus = document.getElementById('contactStatus');
     const submitBtn = document.getElementById('submitContactBtn');
@@ -568,71 +632,31 @@
       submitBtn.textContent = 'Enviando...';
       contactStatus.classList.add('hidden');
 
-      setTimeout(() => {
-        contactStatus.textContent = '¡Formulario enviado con éxito! (Modo vista previa)';
-        contactStatus.className = 'text-sm font-medium text-center pt-2 text-emerald-400';
-        contactForm.reset();
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          contactStatus.textContent = '¡Formulario enviado con éxito! Te respondo a la brevedad.';
+          contactStatus.className = 'text-sm font-medium text-center pt-2 text-emerald-400';
+          contactForm.reset();
+        } else {
+          throw new Error('Error en el envío');
+        }
+      } catch (err) {
+        contactStatus.textContent = 'Hubo un problema al enviar. Probá de nuevo o escribime por WhatsApp.';
+        contactStatus.className = 'text-sm font-medium text-center pt-2 text-red-400';
+      } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Enviar consulta';
-      }, 600);
+      }
     });
 
-    // --- Default Editorial Cover (represents noticias-portada.jpg) ---
-    const DEFAULT_POST_IMAGE = 'noticias-portada.jpg';
-
-    function renderDefaultNoticiasCover() {
-      return `
-        <div class="relative w-full h-full bg-[#09090b] overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none">
-          <!-- Subtle blue/slate radial glow & grid lines -->
-          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(59,130,246,0.22),_rgba(15,23,42,0.85)_55%,_#09090b_100%)]"></div>
-          <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px); background-size: 28px 28px;"></div>
-
-          <!-- Top-left pill badge -->
-          <div class="relative z-10 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-[9px] sm:text-[10px] font-medium tracking-wider text-zinc-300 uppercase">
-            <span>Federico Pacheco</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
-            <span>Rosario, Argentina</span>
-          </div>
-
-          <!-- Center headline matching site identity -->
-          <div class="relative z-10 my-auto pt-2">
-            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
-              NOTICIAS
-            </div>
-            <div class="text-[11px] sm:text-xs font-bold tracking-wide text-[#3b82f6] mt-1.5">
-              COMERCIO EXTERIOR &amp; ADUANA
-            </div>
-            <div class="text-[9px] sm:text-[10px] text-zinc-400 tracking-wider mt-1 uppercase">
-              Actualidad · Análisis · Operativa Impo / Expo
-            </div>
-          </div>
-
-          <!-- Subtle decorative bottom accent bar -->
-          <div class="relative z-10 h-0.5 w-14 bg-[#3b82f6]/80 rounded-full"></div>
-        </div>
-      `;
-    }
-
-    // --- Sample Posts matching screenshot ---
-    const posts = [
-      {
-        id: 'vinculacion-facturas-permisos',
-        title: 'Implementan vinculación obligatoria de facturas y permisos',
-        category: 'noticia',
-        date: '18 Dic 2026',
-        imageUrl: '', // Empty so it falls back to DEFAULT_POST_IMAGE ('noticias-portada.jpg')
-        content: 'El sistema de comercio exterior argentino suma un nuevo estándar de control con la implementación de un procedimiento que vincula obligatoriamente las facturas comerciales con los permisos de embarque y despachos.'
-      },
-      {
-        id: 'flexibilizacion-compensar-impuestos',
-        title: 'Flexibilización para compensar impuestos con reintegros',
-        category: 'noticia',
-        date: '18 Dic 2026',
-        imageUrl: '', // Empty so it falls back to DEFAULT_POST_IMAGE ('noticias-portada.jpg')
-        content: 'El organismo fiscal ha dispuesto una importante modificación en los procedimientos aplicables al comercio exterior, permitiendo mayor agilidad para compensar obligaciones tributarias con reintegros de exportación.'
-      }
-    ];
-
+    // --- Posts State ---
+    let posts = [];
     let currentFilter = 'todos';
 
     function escapeHtml(str = '') {
@@ -648,31 +672,101 @@
       return cat;
     }
 
+    function formatPostDate(rawDate, createdAt) {
+      const monthsEs = {
+        jan: 'Ene', ene: 'Ene', january: 'Ene', enero: 'Ene',
+        feb: 'Feb', february: 'Feb', febrero: 'Feb',
+        mar: 'Mar', march: 'Mar', marzo: 'Mar',
+        apr: 'Abr', abr: 'Abr', april: 'Abr', abril: 'Abr',
+        may: 'May', mayo: 'May',
+        jun: 'Jun', june: 'Jun', junio: 'Jun',
+        jul: 'Jul', july: 'Jul', julio: 'Jul',
+        aug: 'Ago', ago: 'Ago', august: 'Ago', agosto: 'Ago',
+        sep: 'Sep', sept: 'Sep', september: 'Sep', septiembre: 'Sep',
+        oct: 'Oct', october: 'Oct', octubre: 'Oct',
+        nov: 'Nov', november: 'Nov', noviembre: 'Nov',
+        dec: 'Dic', dic: 'Dic', december: 'Dic', diciembre: 'Dic'
+      };
+
+      const formatDateObj = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+        const day = d.getDate();
+        const month = monthsEs[d.toLocaleString('en-US', { month: 'short' }).toLowerCase()] || '';
+        const year = d.getFullYear();
+        return `${day} ${month} ${year}`.trim();
+      };
+
+      if (typeof rawDate === 'string' && rawDate.trim()) {
+        const clean = rawDate.trim();
+
+        // Si viene ISO (ej. "2026-12-13T04:45:00.000Z")
+        if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+          const parsed = new Date(clean);
+          const out = formatDateObj(parsed);
+          if (out) return out;
+        }
+
+        // Si viene en inglés tipo "Dec 18, 2026" o "Dec 2026"
+        const engDayMatch = clean.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (engDayMatch) {
+          const m = monthsEs[engDayMatch[1].toLowerCase()];
+          if (m) return `${Number(engDayMatch[2])} ${m} ${engDayMatch[3]}`;
+        }
+
+        const engMonthYear = clean.match(/^([A-Za-z]+)\s+(\d{4})$/);
+        if (engMonthYear) {
+          const m = monthsEs[engMonthYear[1].toLowerCase()];
+          if (m && createdAt && typeof createdAt.toDate === 'function') {
+            return `${createdAt.toDate().getDate()} ${m} ${engMonthYear[2]}`;
+          }
+          if (m) return `${m} ${engMonthYear[2]}`;
+        }
+
+        // Si viene tipo "18 Dec 2026" o "18 dic 2026"
+        const dayMonthYear = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (dayMonthYear) {
+          const m = monthsEs[dayMonthYear[2].toLowerCase()];
+          if (m) return `${Number(dayMonthYear[1])} ${m} ${dayMonthYear[3]}`;
+        }
+
+        return clean;
+      }
+
+      if (createdAt && typeof createdAt.toDate === 'function') {
+        return formatDateObj(createdAt.toDate());
+      }
+
+      return '';
+    }
+
+    async function loadPosts() {
+      const grid = document.getElementById('postsGrid');
+      try {
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPosts();
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Todavía no hay publicaciones cargadas.</p>`;
+      }
+    }
+
     function renderPosts() {
       const grid = document.getElementById('postsGrid');
       const filtered = currentFilter === 'todos' ? posts : posts.filter(p => p.category === currentFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Todavía no hay publicaciones en esta categoría.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(post => {
-        const imgSrc = post.imageUrl || DEFAULT_POST_IMAGE;
-        const coverMarkup = post.imageUrl
-          ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />`
-          : renderDefaultNoticiasCover();
-
-        return `
-          <a href="#publicaciones" class="group flex flex-col justify-between rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 overflow-hidden transition">
+      } else {
+        grid.innerHTML = filtered.map(post => `
+          <a href="/articulo?id=${encodeURIComponent(post.id)}" class="group flex flex-col justify-between rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 overflow-hidden transition">
             <div>
-              <div class="aspect-video w-full overflow-hidden bg-zinc-950 border-b border-zinc-800" data-default-src="${escapeHtml(DEFAULT_POST_IMAGE)}">
-                ${coverMarkup}
-              </div>
+              <div class="aspect-video w-full overflow-hidden bg-zinc-950 border-b border-zinc-800"><img src="${escapeHtml(post.imageUrl || 'noticias-portada.jpg')}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" /></div>
               <div class="p-5 sm:p-6 pb-2">
                 <div class="flex items-center justify-between text-xs mb-3">
                   <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(getCategoryLabel(post.category))}</span>
-                  <span class="text-zinc-500">${escapeHtml(post.date)}</span>
+                  <span class="text-zinc-500">${escapeHtml(formatPostDate(post.date, post.createdAt))}</span>
                 </div>
                 <h3 class="text-lg font-bold text-white mb-2 leading-snug group-hover:text-zinc-200 transition">${escapeHtml(post.title)}</h3>
                 <p class="text-sm text-zinc-400 line-clamp-3 leading-relaxed">${escapeHtml(post.content)}</p>
@@ -685,8 +779,32 @@
               </svg>
             </div>
           </a>
-        `;
-      }).join('');
+        `).join('');
+      }
+
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById('adminPostsList');
+      if (posts.length === 0) {
+        list.innerHTML = `<p class="text-xs text-zinc-500">Sin publicaciones aún.</p>`;
+        return;
+      }
+      list.innerHTML = posts.map(p => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
+          <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
+          <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[34px] px-2">Editar</button>
+          <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[34px] px-2">Borrar</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.edit-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => startEditPost(btn.dataset.editId));
+      });
+      document.querySelectorAll('.del-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => removePost(btn.dataset.delId));
+      });
     }
 
     // --- Category Filters ---
@@ -701,20 +819,126 @@
       });
     });
 
-    // --- Admin Modal ---
+    // --- Admin Modal & Firebase Authentication ---
     const adminModal = document.getElementById('adminModal');
+    const adminLoginView = document.getElementById('adminLoginView');
+    const adminEditorView = document.getElementById('adminEditorView');
+    const adminUserLabel = document.getElementById('adminUserLabel');
     const adminLoginError = document.getElementById('adminLoginError');
+    const postStatusMsg = document.getElementById('postStatusMsg');
+
     document.getElementById('openAdminBtn').addEventListener('click', () => adminModal.classList.remove('hidden'));
     document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
     adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      adminLoginError.textContent = 'En producción, esto inicia sesión con Firebase Auth.';
-      adminLoginError.classList.remove('hidden');
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        adminLoginView.classList.add('hidden');
+        adminEditorView.classList.remove('hidden');
+        adminUserLabel.textContent = `Sesión activa: ${user.email}`;
+      } else {
+        adminEditorView.classList.add('hidden');
+        adminLoginView.classList.remove('hidden');
+      }
     });
 
-    // Initial render
-    renderPosts();
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      adminLoginError.classList.add('hidden');
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        e.target.reset();
+      } catch (err) {
+        adminLoginError.textContent = 'Correo o contraseña incorrectos.';
+        adminLoginError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      resetEditorForm();
+      await signOut(auth);
+    });
+
+    function showStatus(text, isError = false) {
+      postStatusMsg.textContent = text;
+      postStatusMsg.className = `text-xs ${isError ? 'text-red-400' : 'text-emerald-400'}`;
+      postStatusMsg.classList.remove('hidden');
+      setTimeout(() => postStatusMsg.classList.add('hidden'), 3500);
+    }
+
+    function startEditPost(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postTitle').value = post.title;
+      document.getElementById('postCategory').value = post.category;
+      document.getElementById('postDate').value = post.date || '';
+      document.getElementById('postImageUrl').value = post.imageUrl || '';
+      document.getElementById('postVideoUrl').value = post.videoUrl || '';
+      document.getElementById('postContent').value = post.content;
+      document.getElementById('editorHeading').textContent = 'Editar publicación';
+      document.getElementById('savePostBtn').textContent = 'Guardar cambios';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+
+    function resetEditorForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editPostId').value = '';
+      document.getElementById('editorHeading').textContent = 'Nueva publicación';
+      document.getElementById('savePostBtn').textContent = 'Publicar';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetEditorForm);
+
+    async function removePost(id) {
+      try {
+        await deleteDoc(doc(db, "posts", id));
+        showStatus('Publicación eliminada.');
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('Error al borrar. Verificá tu sesión y reglas de Firestore.', true);
+      }
+    }
+
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editPostId').value;
+      const payload = {
+        title: document.getElementById('postTitle').value.trim(),
+        category: document.getElementById('postCategory').value,
+        date: document.getElementById('postDate').value.trim() || '18 Dic 2026',
+        imageUrl: document.getElementById('postImageUrl').value.trim(),
+        videoUrl: document.getElementById('postVideoUrl').value.trim(),
+        content: document.getElementById('postContent').value.trim()
+      };
+
+      postStatusMsg.classList.remove('hidden');
+      postStatusMsg.className = 'text-xs text-zinc-400';
+      postStatusMsg.textContent = 'Guardando en Firestore...';
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "posts", editId), payload);
+          showStatus('Publicación actualizada correctamente.');
+        } else {
+          await addDoc(collection(db, "posts"), { ...payload, publicadoIG: false, createdAt: serverTimestamp() });
+          showStatus('Publicación creada y visible en vivo.');
+        }
+        resetEditorForm();
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('No se pudo guardar. Revisá tu sesión y reglas de Firestore.', true);
+      }
+    });
+
+    // Initial load from Firestore
+    loadPosts();
   </script>
 </body>
 </html>
