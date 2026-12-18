@@ -767,7 +767,7 @@
         grid.innerHTML = filtered.map(post => `
           <a href="/articulo?id=${encodeURIComponent(post.id)}" class="group flex flex-col justify-between rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 overflow-hidden transition">
             <div>
-              <div class="aspect-video w-full overflow-hidden bg-zinc-950 border-b border-zinc-800"><img src="${escapeHtml(post.imageUrl || 'noticias-portada.jpg')}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" /></div>
+              <div class="aspect-video w-full overflow-hidden bg-zinc-950 border-b border-zinc-800"><img src="${escapeHtml(post.imageUrl || 'noticias-portada.jpeg')}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" /></div>
               <div class="p-5 sm:p-6 pb-2">
                 <div class="flex items-center justify-between text-xs mb-3">
                   <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(getCategoryLabel(post.category))}</span>
@@ -801,7 +801,7 @@
           <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
           ${p.aprobado === true
             ? `<span class="text-[10px] text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 rounded px-2 py-1 shrink-0">Aprobada</span>`
-            : `<button type="button" data-approve-id="${escapeHtml(p.id)}" class="approve-post-btn text-emerald-400 hover:text-emerald-300 border border-emerald-500/40 rounded px-2 min-h-[30px] shrink-0">Aprobar</button>`
+            : `<button type="button" data-approve-id="${escapeHtml(p.id)}" class="approve-post-btn text-amber-400 hover:text-amber-300 border border-amber-500/40 bg-amber-500/10 rounded px-2 min-h-[30px] shrink-0">Aprobar</button>`
           }
           <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[34px] px-2">Editar</button>
           <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[34px] px-2">Borrar</button>
