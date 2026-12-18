@@ -570,7 +570,7 @@
 
         <div class="pt-4 border-t border-zinc-800">
           <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Publicaciones actuales</h4>
-          <div id="adminPostsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
+          <div id="adminPostsList" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
       </div>
     </div>
@@ -580,7 +580,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDW1Y2XCHzrIt10Pc1FlAVpxSxxsGQGU6k",
@@ -672,6 +672,17 @@
       return cat;
     }
 
+    function getTimestampMs(post) {
+      if (post.createdAt && typeof post.createdAt.toDate === 'function') {
+        return post.createdAt.toDate().getTime();
+      }
+      if (typeof post.date === 'string' && post.date.trim()) {
+        const parsed = Date.parse(post.date);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
     function formatPostDate(rawDate, createdAt) {
       const monthsEs = {
         jan: 'Ene', ene: 'Ene', january: 'Ene', enero: 'Ene',
@@ -699,14 +710,12 @@
       if (typeof rawDate === 'string' && rawDate.trim()) {
         const clean = rawDate.trim();
 
-        // Si viene ISO (ej. "2026-12-13T04:45:00.000Z")
         if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
           const parsed = new Date(clean);
           const out = formatDateObj(parsed);
           if (out) return out;
         }
 
-        // Si viene en inglés tipo "Dec 18, 2026" o "Dec 2026"
         const engDayMatch = clean.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
         if (engDayMatch) {
           const m = monthsEs[engDayMatch[1].toLowerCase()];
@@ -722,7 +731,6 @@
           if (m) return `${m} ${engMonthYear[2]}`;
         }
 
-        // Si viene tipo "18 Dec 2026" o "18 dic 2026"
         const dayMonthYear = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
         if (dayMonthYear) {
           const m = monthsEs[dayMonthYear[2].toLowerCase()];
@@ -742,9 +750,11 @@
     async function loadPosts() {
       const grid = document.getElementById('postsGrid');
       try {
-        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        // Trae TODOS los documentos (incluidos los creados por Make sin createdAt)
+        const snap = await getDocs(collection(db, "posts"));
+        posts = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => getTimestampMs(b) - getTimestampMs(a));
         renderPosts();
       } catch (err) {
         console.error(err);
@@ -791,14 +801,23 @@
         list.innerHTML = `<p class="text-xs text-zinc-500">Sin publicaciones aún.</p>`;
         return;
       }
-      list.innerHTML = posts.map(p => `
+      list.innerHTML = posts.map(p => {
+        const isApproved = p.aprobado === true;
+        return `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
           <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
-          <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[34px] px-2">Editar</button>
-          <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[34px] px-2">Borrar</button>
-        </div>
-      `).join('');
+          ${isApproved
+            ? `<span class="text-[10px] text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 rounded px-2 py-1 shrink-0">Aprobada</span>`
+            : `<button type="button" data-approve-id="${escapeHtml(p.id)}" class="approve-post-btn text-emerald-400 hover:text-emerald-300 border border-emerald-500/40 rounded px-2 min-h-[30px] shrink-0">Aprobar</button>`
+          }
+          <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[30px] px-2">Editar</button>
+          <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[30px] px-2">Borrar</button>
+        </div>`;
+      }).join('');
 
+      document.querySelectorAll('.approve-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => approvePost(btn.dataset.approveId));
+      });
       document.querySelectorAll('.edit-post-btn').forEach(btn => {
         btn.addEventListener('click', () => startEditPost(btn.dataset.editId));
       });
@@ -869,6 +888,17 @@
       setTimeout(() => postStatusMsg.classList.add('hidden'), 3500);
     }
 
+    async function approvePost(id) {
+      try {
+        await updateDoc(doc(db, "posts", id), { aprobado: true });
+        showStatus('Publicación aprobada (lista para Instagram).');
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('Error al aprobar. Verificá tu sesión y reglas de Firestore.', true);
+      }
+    }
+
     function startEditPost(id) {
       const post = posts.find(p => p.id === id);
       if (!post) return;
@@ -926,7 +956,7 @@
           await updateDoc(doc(db, "posts", editId), payload);
           showStatus('Publicación actualizada correctamente.');
         } else {
-          await addDoc(collection(db, "posts"), { ...payload, publicadoIG: false, createdAt: serverTimestamp() });
+          await addDoc(collection(db, "posts"), { ...payload, aprobado: false, publicadoIG: false, createdAt: serverTimestamp() });
           showStatus('Publicación creada y visible en vivo.');
         }
         resetEditorForm();
