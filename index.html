@@ -556,7 +556,7 @@
               <option value="noticia">Noticia</option>
               <option value="video">Video (YouTube)</option>
             </select>
-            <input type="text" id="postDate" placeholder="Ej: Dic 2026" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
+            <input type="text" id="postDate" placeholder="Ej: 18 Dic 2026" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
           </div>
           <input type="url" id="postImageUrl" placeholder="URL de imagen de portada (opcional, JPEG/JPG)" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
           <input type="url" id="postVideoUrl" placeholder="URL de YouTube (opcional, para videos)" class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-base focus:outline-none focus:border-zinc-500" />
@@ -672,6 +672,73 @@
       return cat;
     }
 
+    function formatPostDate(rawDate, createdAt) {
+      const monthsEs = {
+        jan: 'Ene', ene: 'Ene', january: 'Ene', enero: 'Ene',
+        feb: 'Feb', february: 'Feb', febrero: 'Feb',
+        mar: 'Mar', march: 'Mar', marzo: 'Mar',
+        apr: 'Abr', abr: 'Abr', april: 'Abr', abril: 'Abr',
+        may: 'May', mayo: 'May',
+        jun: 'Jun', june: 'Jun', junio: 'Jun',
+        jul: 'Jul', july: 'Jul', julio: 'Jul',
+        aug: 'Ago', ago: 'Ago', august: 'Ago', agosto: 'Ago',
+        sep: 'Sep', sept: 'Sep', september: 'Sep', septiembre: 'Sep',
+        oct: 'Oct', october: 'Oct', octubre: 'Oct',
+        nov: 'Nov', november: 'Nov', noviembre: 'Nov',
+        dec: 'Dic', dic: 'Dic', december: 'Dic', diciembre: 'Dic'
+      };
+
+      const formatDateObj = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+        const day = d.getDate();
+        const month = monthsEs[d.toLocaleString('en-US', { month: 'short' }).toLowerCase()] || '';
+        const year = d.getFullYear();
+        return `${day} ${month} ${year}`.trim();
+      };
+
+      if (typeof rawDate === 'string' && rawDate.trim()) {
+        const clean = rawDate.trim();
+
+        // Si viene ISO (ej. "2026-12-13T04:45:00.000Z")
+        if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+          const parsed = new Date(clean);
+          const out = formatDateObj(parsed);
+          if (out) return out;
+        }
+
+        // Si viene en inglés tipo "Dec 18, 2026" o "Dec 2026"
+        const engDayMatch = clean.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (engDayMatch) {
+          const m = monthsEs[engDayMatch[1].toLowerCase()];
+          if (m) return `${Number(engDayMatch[2])} ${m} ${engDayMatch[3]}`;
+        }
+
+        const engMonthYear = clean.match(/^([A-Za-z]+)\s+(\d{4})$/);
+        if (engMonthYear) {
+          const m = monthsEs[engMonthYear[1].toLowerCase()];
+          if (m && createdAt && typeof createdAt.toDate === 'function') {
+            return `${createdAt.toDate().getDate()} ${m} ${engMonthYear[2]}`;
+          }
+          if (m) return `${m} ${engMonthYear[2]}`;
+        }
+
+        // Si viene tipo "18 Dec 2026" o "18 dic 2026"
+        const dayMonthYear = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (dayMonthYear) {
+          const m = monthsEs[dayMonthYear[2].toLowerCase()];
+          if (m) return `${Number(dayMonthYear[1])} ${m} ${dayMonthYear[3]}`;
+        }
+
+        return clean;
+      }
+
+      if (createdAt && typeof createdAt.toDate === 'function') {
+        return formatDateObj(createdAt.toDate());
+      }
+
+      return '';
+    }
+
     async function loadPosts() {
       const grid = document.getElementById('postsGrid');
       try {
@@ -699,7 +766,7 @@
               <div class="p-5 sm:p-6 pb-2">
                 <div class="flex items-center justify-between text-xs mb-3">
                   <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 uppercase tracking-wide">${escapeHtml(getCategoryLabel(post.category))}</span>
-                  <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
+                  <span class="text-zinc-500">${escapeHtml(formatPostDate(post.date, post.createdAt))}</span>
                 </div>
                 <h3 class="text-lg font-bold text-white mb-2 leading-snug group-hover:text-zinc-200 transition">${escapeHtml(post.title)}</h3>
                 <p class="text-sm text-zinc-400 line-clamp-3 leading-relaxed">${escapeHtml(post.content)}</p>
@@ -844,7 +911,7 @@
       const payload = {
         title: document.getElementById('postTitle').value.trim(),
         category: document.getElementById('postCategory').value,
-        date: document.getElementById('postDate').value.trim() || 'Dic 2026',
+        date: document.getElementById('postDate').value.trim() || '18 Dic 2026',
         imageUrl: document.getElementById('postImageUrl').value.trim(),
         videoUrl: document.getElementById('postVideoUrl').value.trim(),
         content: document.getElementById('postContent').value.trim()
