@@ -754,7 +754,9 @@
 
     function renderPosts() {
       const grid = document.getElementById('postsGrid');
-      const filtered = currentFilter === 'todos' ? posts : posts.filter(p => p.category === currentFilter);
+      // Solo muestra en la web pública las notas aprobadas (o las anteriores que no tengan el campo)
+      const publishedPosts = posts.filter(p => p.aprobado !== false);
+      const filtered = currentFilter === 'todos' ? publishedPosts : publishedPosts.filter(p => p.category === currentFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Todavía no hay publicaciones en esta categoría.</p>`;
@@ -791,20 +793,41 @@
         list.innerHTML = `<p class="text-xs text-zinc-500">Sin publicaciones aún.</p>`;
         return;
       }
-      list.innerHTML = posts.map(p => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
-          <span class="text-zinc-200 truncate flex-1">${escapeHtml(p.title)}</span>
+      list.innerHTML = posts.map(p => {
+        const isDraft = p.aprobado === false;
+        return `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border ${isDraft ? 'border-amber-500/40' : 'border-zinc-800'} text-xs">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            ${isDraft ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-medium">Borrador</span>` : ''}
+            <span class="text-zinc-200 truncate">${escapeHtml(p.title)}</span>
+          </div>
+          <button type="button" data-toggle-id="${escapeHtml(p.id)}" data-approved="${isDraft ? 'false' : 'true'}" class="toggle-approve-btn ${isDraft ? 'text-emerald-400 hover:text-emerald-300' : 'text-amber-400 hover:text-amber-300'} shrink-0 min-h-[34px] px-2 font-medium">${isDraft ? 'Aprobar' : 'Ocultar'}</button>
           <button type="button" data-edit-id="${escapeHtml(p.id)}" class="edit-post-btn text-blue-400 hover:text-blue-300 shrink-0 min-h-[34px] px-2">Editar</button>
           <button type="button" data-del-id="${escapeHtml(p.id)}" class="del-post-btn text-red-400 hover:text-red-300 shrink-0 min-h-[34px] px-2">Borrar</button>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
+      document.querySelectorAll('.toggle-approve-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleApprovePost(btn.dataset.toggleId, btn.dataset.approved === 'true'));
+      });
       document.querySelectorAll('.edit-post-btn').forEach(btn => {
         btn.addEventListener('click', () => startEditPost(btn.dataset.editId));
       });
       document.querySelectorAll('.del-post-btn').forEach(btn => {
         btn.addEventListener('click', () => removePost(btn.dataset.delId));
       });
+    }
+
+    async function toggleApprovePost(id, currentlyApproved) {
+      try {
+        await updateDoc(doc(db, "posts", id), { aprobado: !currentlyApproved });
+        showStatus(!currentlyApproved ? 'Nota aprobada y visible en la web.' : 'Nota ocultada como borrador.');
+        await loadPosts();
+      } catch (err) {
+        console.error(err);
+        showStatus('Error al cambiar estado. Verificá tu sesión y reglas de Firestore.', true);
+      }
     }
 
     // --- Category Filters ---
@@ -926,7 +949,7 @@
           await updateDoc(doc(db, "posts", editId), payload);
           showStatus('Publicación actualizada correctamente.');
         } else {
-          await addDoc(collection(db, "posts"), { ...payload, publicadoIG: false, createdAt: serverTimestamp() });
+          await addDoc(collection(db, "posts"), { ...payload, aprobado: true, publicadoIG: false, createdAt: serverTimestamp() });
           showStatus('Publicación creada y visible en vivo.');
         }
         resetEditorForm();
