@@ -167,6 +167,70 @@
       return cat || 'Artículo';
     }
 
+    function formatPostDate(rawDate, createdAt) {
+      const monthsEs = {
+        jan: 'Ene', ene: 'Ene', january: 'Ene', enero: 'Ene',
+        feb: 'Feb', february: 'Feb', febrero: 'Feb',
+        mar: 'Mar', march: 'Mar', marzo: 'Mar',
+        apr: 'Abr', abr: 'Abr', april: 'Abr', abril: 'Abr',
+        may: 'May', mayo: 'May',
+        jun: 'Jun', june: 'Jun', junio: 'Jun',
+        jul: 'Jul', july: 'Jul', julio: 'Jul',
+        aug: 'Ago', ago: 'Ago', august: 'Ago', agosto: 'Ago',
+        sep: 'Sep', sept: 'Sep', september: 'Sep', septiembre: 'Sep',
+        oct: 'Oct', october: 'Oct', octubre: 'Oct',
+        nov: 'Nov', november: 'Nov', noviembre: 'Nov',
+        dec: 'Dic', dic: 'Dic', december: 'Dic', diciembre: 'Dic'
+      };
+
+      const formatDateObj = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+        const day = d.getDate();
+        const month = monthsEs[d.toLocaleString('en-US', { month: 'short' }).toLowerCase()] || '';
+        const year = d.getFullYear();
+        return `${day} ${month} ${year}`.trim();
+      };
+
+      if (typeof rawDate === 'string' && rawDate.trim()) {
+        const clean = rawDate.trim();
+
+        if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+          const parsed = new Date(clean);
+          const out = formatDateObj(parsed);
+          if (out) return out;
+        }
+
+        const engDayMatch = clean.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (engDayMatch) {
+          const m = monthsEs[engDayMatch[1].toLowerCase()];
+          if (m) return `${Number(engDayMatch[2])} ${m} ${engDayMatch[3]}`;
+        }
+
+        const engMonthYear = clean.match(/^([A-Za-z]+)\s+(\d{4})$/);
+        if (engMonthYear) {
+          const m = monthsEs[engMonthYear[1].toLowerCase()];
+          if (m && createdAt && typeof createdAt.toDate === 'function') {
+            return `${createdAt.toDate().getDate()} ${m} ${engMonthYear[2]}`;
+          }
+          if (m) return `${m} ${engMonthYear[2]}`;
+        }
+
+        const dayMonthYear = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (dayMonthYear) {
+          const m = monthsEs[dayMonthYear[2].toLowerCase()];
+          if (m) return `${Number(dayMonthYear[1])} ${m} ${dayMonthYear[3]}`;
+        }
+
+        return clean;
+      }
+
+      if (createdAt && typeof createdAt.toDate === 'function') {
+        return formatDateObj(createdAt.toDate());
+      }
+
+      return '';
+    }
+
     function getEmbedUrl(url) {
       if (!url) return '';
       if (url.includes('embed/')) return url;
@@ -220,6 +284,16 @@
         }
 
         const post = snap.data();
+
+        // Bloquea la visualización pública de borradores
+        if (post.aprobado === false) {
+          renderFallback(
+            'Publicación en revisión',
+            'Esta nota todavía no está publicada. Volvé a la portada para explorar el resto de los análisis disponibles.'
+          );
+          return;
+        }
+
         document.title = `${post.title} | Federico Pacheco - Aduana & Comex`;
 
         const embed = getEmbedUrl(post.videoUrl);
@@ -230,7 +304,7 @@
             <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 uppercase tracking-wide font-medium">
               ${escapeHtml(getCategoryLabel(post.category))}
             </span>
-            <span class="text-zinc-500">${escapeHtml(post.date || '')}</span>
+            <span class="text-zinc-500">${escapeHtml(formatPostDate(post.date, post.createdAt))}</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12] mb-8">
